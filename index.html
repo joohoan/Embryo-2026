@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>서울우유 생명공학연구소 | 2026년 홀스타인 체내수정란(동결란) 공급 공고</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#1B365D',
+              navyDark: '#122542',
+              navyLight: '#284B7E',
+              gold: '#D97706',
+              goldLight: '#FEF3C7',
+              bg: '#F8FAFC',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+    }
+
+    /* 가로 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-slate-900 antialiased pb-14">
+
+  <!-- ===================================================================== -->
+  <!-- 상단 고정(Sticky) 헤더 및 4개 메인 탭 내비게이션                       -->
+  <!-- ===================================================================== -->
+  <header class="bg-brand-navy text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 pt-3.5 pb-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <span class="inline-flex items-center gap-1.5 bg-white/12 text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full tracking-tight border border-white/10">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
+          서울우유 생명공학연구소
+        </span>
+        <span class="inline-flex items-center gap-1 bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-full">
+          접수마감 2026.12.11(금)
+        </span>
+      </div>
+
+      <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-snug">
+        2026년 홀스타인 체내수정란(동결란) 공급 공고
+      </h1>
+
+      <!-- 핵심 공급 요약 배지 -->
+      <div class="flex flex-wrap items-center gap-1.5 mt-2 text-xs font-medium text-slate-100">
+        <span class="bg-brand-navyDark/90 border border-white/15 px-2.5 py-1 rounded-lg">총 <strong class="text-amber-300">50개</strong> 품목 · <strong class="text-amber-300">195개</strong></span>
+        <span class="bg-brand-navyDark/90 border border-white/15 px-2.5 py-1 rounded-lg">전 품목 <strong class="text-emerald-300">성감별(암송아지)</strong></span>
+        <span class="bg-brand-navyDark/90 border border-white/15 px-2.5 py-1 rounded-lg"><strong class="text-sky-300">A2A2 100%</strong></span>
+      </div>
+    </div>
+
+    <!-- 4개 메인 내비게이션 탭 -->
+    <nav class="bg-brand-navyDark border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-1 sm:px-3 grid grid-cols-4 text-center">
+        <button id="tab-btn-items" onclick="switchTab('items')"
+          class="tab-btn py-3 px-1 text-xs sm:text-sm font-extrabold border-b-4 border-amber-400 text-amber-300 transition whitespace-nowrap">
+          수정란 일람표 <span class="opacity-90">(50)</span>
+        </button>
+        <button id="tab-btn-donors" onclick="switchTab('donors')"
+          class="tab-btn py-3 px-1 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-slate-300 hover:text-white transition whitespace-nowrap">
+          공란우 현황 <span class="opacity-80">(18)</span>
+        </button>
+        <button id="tab-btn-sires" onclick="switchTab('sires')"
+          class="tab-btn py-3 px-1 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-slate-300 hover:text-white transition whitespace-nowrap">
+          종모우 현황 <span class="opacity-80">(13)</span>
+        </button>
+        <button id="tab-btn-guide" onclick="switchTab('guide')"
+          class="tab-btn py-3 px-1 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-slate-300 hover:text-white transition whitespace-nowrap">
+          공고 및 신청안내
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 메인 컨텐츠 컨테이너                                                   -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: 수정란 일람표 (50)                                           -->
+    <!-- =================================================================== -->
+    <section id="view-items" class="space-y-3.5">
+      <!-- 상단 요약 배너 -->
+      <div class="bg-brand-navy/5 border border-brand-navy/15 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-brand-navy flex flex-wrap items-center justify-between gap-2">
+        <span>전 품목 성감별(암송아지) · A2A2 100% <span class="text-slate-400 mx-1">|</span> 총 50개 품목 · 195개</span>
+        <span class="text-xs text-slate-600 font-medium">2026년 8월 CDN/Lactanet 부모평균 PA 기준</span>
+      </div>
+
+      <!-- 검색 / 정렬 / 보기 전환 컨트롤 박스 -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-col md:flex-row gap-2.5">
+          <!-- 검색 입력 -->
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/></svg>
+            </span>
+            <input id="item-search-input" type="text" oninput="handleItemSearch()"
+              placeholder="품목번호, 이표번호(4자리), 공란우명, 종모우명, 등록번호, 정액코드 검색"
+              class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy focus:bg-white transition" />
+            <button id="clear-item-search" onclick="clearItemSearch()" class="hidden absolute inset-y-0 right-2.5 flex items-center text-slate-400 hover:text-slate-700 px-1" aria-label="검색어 지우기">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+
+          <div class="flex gap-2">
+            <!-- 정렬 선택 -->
+            <select id="item-sort-select" onchange="renderItems()"
+              class="flex-1 md:w-56 py-2.5 px-3 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-navy">
+              <option value="seq">품목번호순 (기본)</option>
+              <option value="lpi">생애수익지수(LPI) 높은순</option>
+              <option value="milk">유량(kg) 높은순</option>
+              <option value="fat">유지량(kg) 높은순</option>
+              <option value="prot">유단백량(kg) 높은순</option>
+              <option value="conf">체형 높은순</option>
+              <option value="ms">유방 높은순</option>
+              <option value="qty">공급수량 많은순</option>
+            </select>
+
+            <!-- 카드형 / 요약표형 전환 토글 -->
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0" role="group" aria-label="보기 방식 전환">
+              <button id="view-mode-card" onclick="setItemViewMode('card')"
+                class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-navy text-white shadow-xs transition">
+                카드형
+              </button>
+              <button id="view-mode-table" onclick="setItemViewMode('table')"
+                class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                요약표형
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 빠른 필터 칩 -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button onclick="setItemFilter('all')" data-filter="all"
+            class="item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-brand-navy text-white shadow-xs transition">
+            전체 (50)
+          </button>
+          <button onclick="setItemFilter('lpi3700')" data-filter="lpi3700"
+            class="item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            LPI 3,700 이상
+          </button>
+          <button onclick="setItemFilter('milk1200')" data-filter="milk1200"
+            class="item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            고유량 (+1,200kg↑)
+          </button>
+          <button onclick="setItemFilter('type8')" data-filter="type8"
+            class="item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            체형·유방 우수 (+8↑)
+          </button>
+          <button onclick="setItemFilter('comp')" data-filter="comp"
+            class="item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            유지방·단백 우수
+          </button>
+          <button onclick="setItemFilter('limited')" data-filter="limited"
+            class="item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition">
+            신청상한 제한 품목 (10개↑)
+          </button>
+        </div>
+
+        <!-- 결과 카운트 및 안내 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100 text-xs text-slate-500">
+          <span id="item-result-summary">조회 결과: <strong class="text-brand-navy">50개</strong> 품목 (공급합계 <strong class="text-brand-navy">195개</strong>)</span>
+          <span>※ 신청상한 미표기 품목은 공급수량 전량 신청 가능</span>
+        </div>
+      </div>
+
+      <!-- 카드형 컨테이너 -->
+      <div id="items-card-container" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+
+      <!-- 요약표형 컨테이너 -->
+      <div id="items-table-container" class="hidden bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-brand-navy text-white text-center whitespace-nowrap">
+                <th class="py-3 px-2.5 font-bold">품목</th>
+                <th class="py-3 px-2.5 font-bold">이표</th>
+                <th class="py-3 px-3 text-left font-bold">공란우명 (모)</th>
+                <th class="py-3 px-2.5 text-left font-bold">종모우 (부)</th>
+                <th class="py-3 px-2.5 font-bold">공급(상한)</th>
+                <th class="py-3 px-2.5 font-bold bg-brand-navyDark text-amber-300">LPI</th>
+                <th class="py-3 px-2.5 font-bold">유량</th>
+                <th class="py-3 px-2.5 font-bold">유지</th>
+                <th class="py-3 px-2.5 font-bold">단백</th>
+                <th class="py-3 px-2 font-bold">체형</th>
+                <th class="py-3 px-2 font-bold">유방</th>
+                <th class="py-3 px-2 font-bold">지제</th>
+                <th class="py-3 px-2 font-bold">강건</th>
+                <th class="py-3 px-2 font-bold">엉덩이</th>
+              </tr>
+            </thead>
+            <tbody id="items-table-body" class="divide-y divide-slate-200 whitespace-nowrap"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-500">
+          • 표의 행을 터치하면 해당 품목의 부모 유전능력 상세 비교를 확인할 수 있습니다.
+        </div>
+      </div>
+
+      <!-- 검색 결과 없음 -->
+      <div id="items-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+        <div class="text-3xl">🔍</div>
+        <p class="text-base font-bold text-slate-800">조건에 해당하는 수정란 품목이 없습니다.</p>
+        <p class="text-sm text-slate-500">검색어를 지우거나 '전체 (50)' 필터를 선택해 전체 목록을 확인해 주세요.</p>
+        <button onclick="resetItemControls()" class="mt-2 inline-flex items-center px-4 py-2.5 bg-brand-navy text-white text-sm font-bold rounded-xl hover:bg-brand-navyLight transition">
+          전체 품목 다시 보기
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: 공란우 현황 (18)                                             -->
+    <!-- =================================================================== -->
+    <section id="view-donors" class="hidden space-y-3.5">
+      <!-- 상단 요약 배너 -->
+      <div class="bg-brand-navy/5 border border-brand-navy/15 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-brand-navy flex flex-wrap items-center justify-between gap-2">
+        <span>공급 대상 공란우 총 <strong class="font-extrabold">18두</strong> (2026년 8월 CDN/Lactanet 유전능력 및 표현형 성적)</span>
+        <span class="text-xs text-slate-600 font-medium">KTPI: '26.10월 농협 젖소개량사업소 기준</span>
+      </div>
+
+      <!-- 공란우 검색 및 자매 계통 강조 필터 -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-3.5 sm:p-4 space-y-3">
+        <div class="relative">
+          <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/></svg>
+          </span>
+          <input id="donor-search-input" type="text" oninput="renderDonors()"
+            placeholder="이표번호(예: 0714), 공란우명, 혈통등록번호 검색"
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy focus:bg-white transition" />
+        </div>
+
+        <!-- 자매 계통 빠른 보기 버튼 -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-slate-500">주요 전형제(자매) 계통:</span>
+          <button onclick="setDonorSisterFilter('all')" data-sister="all"
+            class="donor-sister-btn px-3 py-1.5 rounded-full font-bold bg-brand-navy text-white transition">
+            전체 (18두)
+          </button>
+          <button onclick="setDonorSisterFilter('sister1')" data-sister="sister1"
+            class="donor-sister-btn px-3 py-1.5 rounded-full font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition">
+            ★ 0714·0716 헨리·헤라 자매
+          </button>
+          <button onclick="setDonorSisterFilter('sister2')" data-sister="sister2"
+            class="donor-sister-btn px-3 py-1.5 rounded-full font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition">
+            ★ 4068·5890·5900 퍼니조이·윈터·카리나 자매
+          </button>
+        </div>
+      </div>
+
+      <!-- 공란우 카드 리스트 -->
+      <div id="donors-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: 종모우 현황 (13)                                             -->
+    <!-- =================================================================== -->
+    <section id="view-sires" class="hidden space-y-3.5">
+      <!-- 상단 요약 배너 -->
+      <div class="bg-brand-navy/5 border border-brand-navy/15 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-brand-navy flex flex-wrap items-center justify-between gap-2">
+        <span>교배 종모우 총 <strong class="font-extrabold">13두</strong> (전 두수 성감별 · A2A2 유전자형 보유)</span>
+        <span class="text-xs text-slate-600 font-medium">2026년 8월 CDN/Lactanet 공식 평가 기준</span>
+      </div>
+
+      <!-- 종모우 검색 및 정렬 -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-3.5 sm:p-4 flex flex-col sm:flex-row gap-2.5">
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/></svg>
+          </span>
+          <input id="sire-search-input" type="text" oninput="renderSires()"
+            placeholder="종모우명, 정액코드(예: 200HO12814), 혈통 검색"
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-navy focus:bg-white transition" />
+        </div>
+        <select id="sire-sort-select" onchange="renderSires()"
+          class="sm:w-52 py-2.5 px-3 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-navy">
+          <option value="name">종모우명 가나다순</option>
+          <option value="lpi">LPI 높은순</option>
+          <option value="milk">유량(kg) 높은순</option>
+          <option value="fat">유지량(kg) 높은순</option>
+          <option value="prot">유단백량(kg) 높은순</option>
+          <option value="conf">체형 높은순</option>
+          <option value="ms">유방 높은순</option>
+        </select>
+      </div>
+
+      <!-- 종모우 카드 리스트 -->
+      <div id="sires-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: 공고 및 신청안내                                             -->
+    <!-- =================================================================== -->
+    <section id="view-guide" class="hidden space-y-4">
+      <!-- 1. 공급 개요 -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-6 space-y-3.5">
+        <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+          <span class="w-2 h-6 bg-brand-navy rounded-full"></span>
+          <h2 class="text-base sm:text-lg font-extrabold text-brand-navy">1. 공급 개요</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-slate-500">공급 대상</div>
+            <div class="text-base font-extrabold text-slate-900 mt-1">홀스타인 체내수정란 (동결란)</div>
+            <div class="text-xs text-slate-600 mt-0.5">공란우 18두 × 종모우 13두 교배조합</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-slate-500">공급 물량</div>
+            <div class="text-base font-extrabold text-brand-navy mt-1">총 50개 품목 · 195개</div>
+            <div class="text-xs text-slate-600 mt-0.5">품목별 1개 ~ 최대 23개 공급</div>
+          </div>
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-emerald-800">유전 사양</div>
+            <div class="text-base font-extrabold text-emerald-950 mt-1">전 품목 성감별 · A2A2 100%</div>
+            <div class="text-xs text-emerald-800 mt-0.5">암송아지 생산용 성감별 정액 수정</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 신청 기준 및 배정 원칙 -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+          <span class="w-2 h-6 bg-amber-500 rounded-full"></span>
+          <h2 class="text-base sm:text-lg font-extrabold text-brand-navy">2. 신청 기준 및 배정 원칙</h2>
+        </div>
+
+        <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-navy text-white text-xs font-bold shrink-0 mt-0.5">1</span>
+            <span><strong>품목별 신청가능수량 준수:</strong> 농가에서는 품목별로 지정된 <strong>농가당 신청가능수량 범위 내</strong>에서 원하는 신청수량을 기재하여 제출합니다. (공급수량 10개 이상인 3개 품목은 신청상한이 별도 제한되어 있습니다.)</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-navy text-white text-xs font-bold shrink-0 mt-0.5">2</span>
+            <span><strong>신청 가능 품목 수:</strong> 품목 제한 없이 <strong>최대 50개 품목</strong>까지 선택하여 신청할 수 있습니다.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-navy text-white text-xs font-bold shrink-0 mt-0.5">3</span>
+            <span><strong>목장당 최대 공급 한도:</strong> <strong>목장당 최대 공급 수량은 10개</strong>로 제한됩니다. (단, 전체 신청 결과 미달 품목이 발생할 경우 미달분에 한해 제한 없이 추가 공급 가능)</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-navy text-white text-xs font-bold shrink-0 mt-0.5">4</span>
+            <span><strong>초과 신청 시 추첨 배정:</strong> 신청 수량이 공급 수량을 초과하는 품목은 <strong>조합원 대상 추첨</strong>을 통해 순위를 정하여 배정하며, 목장당 최대 공급 수량(10개)에 도달한 농가는 이후 추첨 품목 배정에서 제외됩니다.</span>
+          </li>
+        </ul>
+
+        <!-- 추첨 배정 예시 박스 -->
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-2.5">
+          <div class="text-xs sm:text-sm font-extrabold text-brand-navy">📌 추첨 배정 방식 예시</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            공급수량이 <strong>13개</strong>인 품목(농가당 신청가능수량 <strong>7개</strong>)에 복수의 농가가 각각 7개씩 신청하여 경합이 발생한 경우:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="bg-white rounded-lg p-3 border border-blue-100">
+              <span class="inline-block px-2 py-0.5 bg-brand-navy text-white font-bold rounded text-xs mb-1">추첨 1순위 농가</span>
+              <p class="text-slate-700">신청한 <strong>7개 전량 배정</strong> (잔여 물량 6개)</p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border border-blue-100">
+              <span class="inline-block px-2 py-0.5 bg-amber-600 text-white font-bold rounded text-xs mb-1">추첨 2순위 농가</span>
+              <p class="text-slate-700">잔여 물량 <strong>6개 배정</strong> (총 13개 배정 완료)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 접수 기한 및 방법 -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-6 space-y-3.5">
+        <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+          <span class="w-2 h-6 bg-emerald-600 rounded-full"></span>
+          <h2 class="text-base sm:text-lg font-extrabold text-brand-navy">3. 접수 기한 및 제출 방법</h2>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-amber-800">신청서 제출 마감일</div>
+            <div class="text-lg sm:text-xl font-extrabold text-amber-950 mt-0.5">2026년 12월 11일(금)까지</div>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-brand-navy bg-white px-3.5 py-2 rounded-lg border border-amber-200">
+            제출처: 관할 낙농기술센터
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          • 배포된 「홀스타인 체내수정란(동결란) 신청서」 양식에 목장 정보 및 희망 품목별 신청수량을 작성하여 기한 내 <strong>관할 낙농기술센터</strong>로 제출해 주시기 바랍니다.
+        </p>
+      </div>
+
+      <!-- 4. 유전능력 평가 기준 및 용어 안내 -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-6 space-y-3.5">
+        <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+          <span class="w-2 h-6 bg-slate-600 rounded-full"></span>
+          <h2 class="text-base sm:text-lg font-extrabold text-brand-navy">4. 유전능력 평가 기준 및 용어 안내</h2>
+        </div>
+
+        <div class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-1.5">
+            <p>• <strong>수정란 유전능력 산출 기준:</strong> 2026년 8월 캐나다 <strong>CDN(Lactanet)</strong> 유전평가 기준 공란우(모)와 종모우(부)의 육종가 <strong>부모평균(PA = (모+부)/2)</strong> 산출치입니다.</p>
+            <p>• <strong>KTPI (한국형 체형능력종합지수):</strong> 2026년 10월 농협경제지주 젖소개량사업소 유전능력평가 기준입니다.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-1">
+              <div class="font-extrabold text-brand-navy">유전평가 약어 설명</div>
+              <p><strong>• LPI / GLPI:</strong> 캐나다 생애수익지수(유전능력·체형·장수성 종합 경제지수)</p>
+              <p><strong>• GEBV:</strong> 유전체 정보와 실제 딸소 검정기록이 함께 반영된 유전체 육종가</p>
+              <p><strong>• GPA:</strong> 딸소 검정기록 전 단계의 유전체 부모평균 육종가</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-1">
+              <div class="font-extrabold text-brand-navy">선형심사 등급 기준</div>
+              <p><strong>• EX (Excellent):</strong> 90점 이상 (최우수)</p>
+              <p><strong>• VG (Very Good):</strong> 85 ~ 89점 (우수)</p>
+              <p><strong>• GP (Good Plus):</strong> 80 ~ 84점 / <strong>G (Good):</strong> 75 ~ 79점</p>
+              <p class="text-[11px] text-slate-500 pt-0.5">* 괄호 안 숫자는 해당 등급 판정 시 산차(예: VG 88(2) = 2산차 88점)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="max-w-6xl mx-auto px-4 mt-8 pt-5 border-t border-slate-200 text-center text-xs text-slate-500 space-y-1">
+    <p class="font-bold text-slate-700">서울우유협동조합 생명공학연구소</p>
+    <p>2026년 홀스타인 체내수정란(동결란) 공급 공고 안내 페이지</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 공고 확정 데이터 (50개 품목 · 195개, 공란우 18두, 종모우 13두)
+    // =========================================================================
+    const DATA = {
+      "items": [
+        {"seq": 1, "tag": "0714", "donor": "서울우유 탈론 헨리-이티", "donorReg": "501550239", "sire": "디텍티브", "sireCode": "799HO00063", "qty": 1, "maxApp": 1, "milk": 1130, "fat": 49, "prot": 58, "conf": 9, "ms": 8, "fl": 8, "ds": 4, "rp": 3, "lpi": 3541},
+        {"seq": 2, "tag": "0714", "donor": "서울우유 탈론 헨리-이티", "donorReg": "501550239", "sire": "러브스토리", "sireCode": "200HO13403", "qty": 2, "maxApp": 2, "milk": 905, "fat": 60, "prot": 42, "conf": 10, "ms": 9, "fl": 7, "ds": 3, "rp": 4, "lpi": 3652},
+        {"seq": 3, "tag": "0714", "donor": "서울우유 탈론 헨리-이티", "donorReg": "501550239", "sire": "밀란", "sireCode": "200HO12814", "qty": 4, "maxApp": 4, "milk": 637, "fat": 87, "prot": 55, "conf": 6, "ms": 6, "fl": 6, "ds": -2, "rp": 4, "lpi": 3784},
+        {"seq": 4, "tag": "0714", "donor": "서울우유 탈론 헨리-이티", "donorReg": "501550239", "sire": "예스터데이", "sireCode": "551HO05848", "qty": 3, "maxApp": 3, "milk": 1542, "fat": 120, "prot": 79, "conf": -1, "ms": -1, "fl": 2, "ds": -2, "rp": -1, "lpi": 3635},
+        {"seq": 5, "tag": "0714", "donor": "서울우유 탈론 헨리-이티", "donorReg": "501550239", "sire": "존보이", "sireCode": "551HO04125", "qty": 2, "maxApp": 2, "milk": 936, "fat": 93, "prot": 72, "conf": 6, "ms": 6, "fl": 2, "ds": 4, "rp": 3, "lpi": 3716},
+        {"seq": 6, "tag": "0714", "donor": "서울우유 탈론 헨리-이티", "donorReg": "501550239", "sire": "쿱스", "sireCode": "200HO13605", "qty": 9, "maxApp": 9, "milk": 914, "fat": 81, "prot": 57, "conf": 9, "ms": 10, "fl": 5, "ds": 2, "rp": 3, "lpi": 3784},
+        {"seq": 7, "tag": "0714", "donor": "서울우유 탈론 헨리-이티", "donorReg": "501550239", "sire": "알카라스", "sireCode": "200HO13515", "qty": 3, "maxApp": 3, "milk": 1196, "fat": 64, "prot": 53, "conf": 9, "ms": 9, "fl": 5, "ds": 3, "rp": 4, "lpi": 3605},
+        {"seq": 8, "tag": "0716", "donor": "서울우유 탈론 헤라-이티", "donorReg": "501550242", "sire": "러브스토리", "sireCode": "200HO13403", "qty": 1, "maxApp": 1, "milk": 614, "fat": 50, "prot": 35, "conf": 8, "ms": 7, "fl": 8, "ds": 4, "rp": 1, "lpi": 3579},
+        {"seq": 9, "tag": "0716", "donor": "서울우유 탈론 헤라-이티", "donorReg": "501550242", "sire": "밀란", "sireCode": "200HO12814", "qty": 6, "maxApp": 6, "milk": 346, "fat": 77, "prot": 48, "conf": 4, "ms": 4, "fl": 6, "ds": -1, "rp": 2, "lpi": 3711},
+        {"seq": 10, "tag": "0716", "donor": "서울우유 탈론 헤라-이티", "donorReg": "501550242", "sire": "쿱스", "sireCode": "200HO13605", "qty": 4, "maxApp": 4, "milk": 623, "fat": 71, "prot": 50, "conf": 7, "ms": 8, "fl": 5, "ds": 3, "rp": 0, "lpi": 3711},
+        {"seq": 11, "tag": "0716", "donor": "서울우유 탈론 헤라-이티", "donorReg": "501550242", "sire": "바킵", "sireCode": "7HO17418", "qty": 5, "maxApp": 5, "milk": 588, "fat": 101, "prot": 58, "conf": 1, "ms": 2, "fl": 1, "ds": -1, "rp": -2, "lpi": 3603},
+        {"seq": 12, "tag": "0730", "donor": "서울우유 러트러스트 액션맨 험프리", "donorReg": "501566453", "sire": "밀란", "sireCode": "200HO12814", "qty": 13, "maxApp": 7, "milk": 296, "fat": 44, "prot": 27, "conf": 8, "ms": 5, "fl": 7, "ds": 5, "rp": 8, "lpi": 3356},
+        {"seq": 13, "tag": "0730", "donor": "서울우유 러트러스트 액션맨 험프리", "donorReg": "501566453", "sire": "캡틴", "sireCode": "551HO04119", "qty": 5, "maxApp": 5, "milk": 862, "fat": 66, "prot": 45, "conf": 3, "ms": 2, "fl": 2, "ds": 2, "rp": 3, "lpi": 3193},
+        {"seq": 14, "tag": "0730", "donor": "서울우유 러트러스트 액션맨 험프리", "donorReg": "501566453", "sire": "패턴", "sireCode": "200HO12321", "qty": 5, "maxApp": 5, "milk": 834, "fat": 53, "prot": 41, "conf": 5, "ms": 4, "fl": 3, "ds": 1, "rp": 5, "lpi": 3273},
+        {"seq": 15, "tag": "0862", "donor": "서울우유 임프레션 앨런-이티", "donorReg": "501345999", "sire": "브라이트패스", "sireCode": "200HO13100", "qty": 1, "maxApp": 1, "milk": 328, "fat": 32, "prot": 19, "conf": 7, "ms": 1, "fl": 4, "ds": 11, "rp": 9, "lpi": 3029},
+        {"seq": 16, "tag": "0872", "donor": "서울우유 윈드브룩 단테 앨프래드", "donorReg": "501358320", "sire": "바킵", "sireCode": "7HO17418", "qty": 2, "maxApp": 2, "milk": 831, "fat": 86, "prot": 42, "conf": 2, "ms": 4, "fl": -1, "ds": 1, "rp": -1, "lpi": 3394},
+        {"seq": 17, "tag": "3369", "donor": "서울우유 몰리에르 파팩트 팔라디우스-이티", "donorReg": "501579333", "sire": "엑스피디아", "sireCode": "1HO17453", "qty": 1, "maxApp": 1, "milk": 1046, "fat": 104, "prot": 67, "conf": 5, "ms": 3, "fl": 6, "ds": 4, "rp": 1, "lpi": 3597},
+        {"seq": 18, "tag": "3369", "donor": "서울우유 몰리에르 파팩트 팔라디우스-이티", "donorReg": "501579333", "sire": "예스터데이", "sireCode": "551HO05848", "qty": 4, "maxApp": 4, "milk": 1592, "fat": 116, "prot": 72, "conf": 2, "ms": -1, "fl": 6, "ds": 3, "rp": -1, "lpi": 3565},
+        {"seq": 19, "tag": "3369", "donor": "서울우유 몰리에르 파팩트 팔라디우스-이티", "donorReg": "501579333", "sire": "캡틴", "sireCode": "551HO04119", "qty": 4, "maxApp": 4, "milk": 1253, "fat": 106, "prot": 65, "conf": 3, "ms": 3, "fl": 5, "ds": 0, "rp": -1, "lpi": 3551},
+        {"seq": 20, "tag": "3383", "donor": "서울우유 러트러스트 해즈잇올 코나-이티", "donorReg": "501618509", "sire": "러브스토리", "sireCode": "200HO13403", "qty": 1, "maxApp": 1, "milk": 1324, "fat": 36, "prot": 32, "conf": 14, "ms": 10, "fl": 11, "ds": 11, "rp": 6, "lpi": 3486},
+        {"seq": 21, "tag": "3383", "donor": "서울우유 러트러스트 해즈잇올 코나-이티", "donorReg": "501618509", "sire": "밀란", "sireCode": "200HO12814", "qty": 1, "maxApp": 1, "milk": 1056, "fat": 62, "prot": 45, "conf": 10, "ms": 6, "fl": 10, "ds": 7, "rp": 6, "lpi": 3618},
+        {"seq": 22, "tag": "3383", "donor": "서울우유 러트러스트 해즈잇올 코나-이티", "donorReg": "501618509", "sire": "패턴", "sireCode": "200HO12321", "qty": 1, "maxApp": 1, "milk": 1595, "fat": 71, "prot": 59, "conf": 7, "ms": 6, "fl": 5, "ds": 3, "rp": 4, "lpi": 3535},
+        {"seq": 23, "tag": "3383", "donor": "서울우유 러트러스트 해즈잇올 코나-이티", "donorReg": "501618509", "sire": "알카라스", "sireCode": "200HO13515", "qty": 2, "maxApp": 2, "milk": 1615, "fat": 39, "prot": 43, "conf": 13, "ms": 9, "fl": 9, "ds": 12, "rp": 6, "lpi": 3439},
+        {"seq": 24, "tag": "3549", "donor": "서울우유 러스터-피 페이토 우즈-이티", "donorReg": "501634080", "sire": "바킵", "sireCode": "7HO17418", "qty": 23, "maxApp": 8, "milk": 752, "fat": 104, "prot": 58, "conf": 4, "ms": 3, "fl": 3, "ds": 2, "rp": 3, "lpi": 3613},
+        {"seq": 25, "tag": "3549", "donor": "서울우유 러스터-피 페이토 우즈-이티", "donorReg": "501634080", "sire": "예스터데이", "sireCode": "551HO05848", "qty": 13, "maxApp": 7, "milk": 1415, "fat": 113, "prot": 73, "conf": 1, "ms": -2, "fl": 4, "ds": 3, "rp": 1, "lpi": 3572},
+        {"seq": 26, "tag": "4068", "donor": "서울우유 러그넛 펀치 퍼니조이-이티", "donorReg": "501658770", "sire": "알카라스", "sireCode": "200HO13515", "qty": 1, "maxApp": 1, "milk": 1122, "fat": 67, "prot": 58, "conf": 11, "ms": 9, "fl": 7, "ds": 8, "rp": 5, "lpi": 3661},
+        {"seq": 27, "tag": "4073", "donor": "서울우유 조슈퍼 자드 닝닝", "donorReg": "501658774", "sire": "쿱스", "sireCode": "200HO13605", "qty": 3, "maxApp": 3, "milk": 1023, "fat": 77, "prot": 50, "conf": 8, "ms": 7, "fl": 7, "ds": 5, "rp": 3, "lpi": 3562},
+        {"seq": 28, "tag": "4685", "donor": "서울우유 임프레션 캡틴 신시아-이티", "donorReg": "501663824", "sire": "쿱스", "sireCode": "200HO13605", "qty": 2, "maxApp": 2, "milk": 664, "fat": 70, "prot": 41, "conf": 9, "ms": 8, "fl": 6, "ds": 6, "rp": 5, "lpi": 3506},
+        {"seq": 29, "tag": "5444", "donor": "서울우유 메릭 락앤롤 에르메스-이티", "donorReg": "501535614", "sire": "바킵", "sireCode": "7HO17418", "qty": 2, "maxApp": 2, "milk": 455, "fat": 100, "prot": 43, "conf": 1, "ms": 2, "fl": 2, "ds": 1, "rp": -3, "lpi": 3343},
+        {"seq": 30, "tag": "5883", "donor": "서울우유 핫잡 세컨드라인 지젤", "donorReg": "501638259", "sire": "엑스피디아", "sireCode": "1HO17453", "qty": 5, "maxApp": 5, "milk": 560, "fat": 119, "prot": 68, "conf": 1, "ms": 1, "fl": 2, "ds": 2, "rp": 3, "lpi": 3511},
+        {"seq": 31, "tag": "5883", "donor": "서울우유 핫잡 세컨드라인 지젤", "donorReg": "501638259", "sire": "예스터데이", "sireCode": "551HO05848", "qty": 3, "maxApp": 3, "milk": 1106, "fat": 131, "prot": 72, "conf": -2, "ms": -3, "fl": 2, "ds": 1, "rp": 1, "lpi": 3479},
+        {"seq": 32, "tag": "5883", "donor": "서울우유 핫잡 세컨드라인 지젤", "donorReg": "501638259", "sire": "포플러", "sireCode": "250HO17387", "qty": 4, "maxApp": 4, "milk": 378, "fat": 109, "prot": 55, "conf": 0, "ms": 2, "fl": 1, "ds": -1, "rp": -1, "lpi": 3535},
+        {"seq": 33, "tag": "5890", "donor": "서울우유 러그넛 펀치 윈터-이티", "donorReg": "501640194", "sire": "알카라스", "sireCode": "200HO13515", "qty": 2, "maxApp": 2, "milk": 1205, "fat": 73, "prot": 58, "conf": 12, "ms": 9, "fl": 6, "ds": 9, "rp": 6, "lpi": 3641},
+        {"seq": 34, "tag": "5890", "donor": "서울우유 러그넛 펀치 윈터-이티", "donorReg": "501640194", "sire": "예스터데이", "sireCode": "551HO05848", "qty": 2, "maxApp": 2, "milk": 1551, "fat": 129, "prot": 85, "conf": 3, "ms": 0, "fl": 3, "ds": 4, "rp": 2, "lpi": 3671},
+        {"seq": 35, "tag": "5890", "donor": "서울우유 러그넛 펀치 윈터-이티", "donorReg": "501640194", "sire": "캡틴", "sireCode": "551HO04119", "qty": 9, "maxApp": 9, "milk": 1212, "fat": 119, "prot": 78, "conf": 4, "ms": 4, "fl": 2, "ds": 1, "rp": 2, "lpi": 3657},
+        {"seq": 36, "tag": "5900", "donor": "서울우유 러그넛 펀치 카리나-이티", "donorReg": "501640195", "sire": "디텍티브", "sireCode": "799HO00063", "qty": 3, "maxApp": 3, "milk": 1012, "fat": 51, "prot": 60, "conf": 11, "ms": 7, "fl": 11, "ds": 8, "rp": 6, "lpi": 3580},
+        {"seq": 37, "tag": "5900", "donor": "서울우유 러그넛 펀치 카리나-이티", "donorReg": "501640195", "sire": "예스터데이", "sireCode": "551HO05848", "qty": 2, "maxApp": 2, "milk": 1425, "fat": 122, "prot": 81, "conf": 2, "ms": -2, "fl": 5, "ds": 3, "rp": 3, "lpi": 3674},
+        {"seq": 38, "tag": "5900", "donor": "서울우유 러그넛 펀치 카리나-이티", "donorReg": "501640195", "sire": "포플러", "sireCode": "250HO17387", "qty": 5, "maxApp": 5, "milk": 696, "fat": 101, "prot": 63, "conf": 4, "ms": 3, "fl": 4, "ds": 1, "rp": 2, "lpi": 3730},
+        {"seq": 39, "tag": "5900", "donor": "서울우유 러그넛 펀치 카리나-이티", "donorReg": "501640195", "sire": "바킵", "sireCode": "7HO17418", "qty": 5, "maxApp": 5, "milk": 761, "fat": 114, "prot": 66, "conf": 4, "ms": 3, "fl": 4, "ds": 2, "rp": 4, "lpi": 3715},
+        {"seq": 40, "tag": "7031", "donor": "서울우유 덴버 디텍티브 카이사-이티", "donorReg": "501589295", "sire": "밀란", "sireCode": "200HO12814", "qty": 1, "maxApp": 1, "milk": 662, "fat": 55, "prot": 35, "conf": 10, "ms": 7, "fl": 11, "ds": 5, "rp": 4, "lpi": 3633},
+        {"seq": 41, "tag": "7031", "donor": "서울우유 덴버 디텍티브 카이사-이티", "donorReg": "501589295", "sire": "예스터데이", "sireCode": "551HO05848", "qty": 4, "maxApp": 4, "milk": 1567, "fat": 88, "prot": 60, "conf": 4, "ms": 1, "fl": 7, "ds": 5, "rp": -1, "lpi": 3484},
+        {"seq": 42, "tag": "7031", "donor": "서울우유 덴버 디텍티브 카이사-이티", "donorReg": "501589295", "sire": "캡틴", "sireCode": "551HO04119", "qty": 6, "maxApp": 6, "milk": 1228, "fat": 77, "prot": 53, "conf": 5, "ms": 4, "fl": 6, "ds": 2, "rp": -1, "lpi": 3470},
+        {"seq": 43, "tag": "7031", "donor": "서울우유 덴버 디텍티브 카이사-이티", "donorReg": "501589295", "sire": "쿱스", "sireCode": "200HO13605", "qty": 2, "maxApp": 2, "milk": 938, "fat": 49, "prot": 37, "conf": 13, "ms": 11, "fl": 10, "ds": 8, "rp": 3, "lpi": 3633},
+        {"seq": 44, "tag": "7031", "donor": "서울우유 덴버 디텍티브 카이사-이티", "donorReg": "501589295", "sire": "알카라스", "sireCode": "200HO13515", "qty": 3, "maxApp": 3, "milk": 1221, "fat": 32, "prot": 33, "conf": 13, "ms": 10, "fl": 10, "ds": 10, "rp": 4, "lpi": 3454},
+        {"seq": 45, "tag": "8873", "donor": "서울우유 몰리에르 파팩트 펠뱃-이티", "donorReg": "501579335", "sire": "디텍티브", "sireCode": "799HO00063", "qty": 2, "maxApp": 2, "milk": 965, "fat": 46, "prot": 50, "conf": 13, "ms": 9, "fl": 15, "ds": 7, "rp": 0, "lpi": 3646},
+        {"seq": 46, "tag": "8873", "donor": "서울우유 몰리에르 파팩트 펠뱃-이티", "donorReg": "501579335", "sire": "밀란", "sireCode": "200HO12814", "qty": 2, "maxApp": 2, "milk": 472, "fat": 84, "prot": 47, "conf": 9, "ms": 7, "fl": 12, "ds": 2, "rp": 2, "lpi": 3888},
+        {"seq": 47, "tag": "8873", "donor": "서울우유 몰리에르 파팩트 펠뱃-이티", "donorReg": "501579335", "sire": "엑스피디아", "sireCode": "1HO17453", "qty": 2, "maxApp": 2, "milk": 831, "fat": 105, "prot": 67, "conf": 6, "ms": 4, "fl": 9, "ds": 3, "rp": -1, "lpi": 3772},
+        {"seq": 48, "tag": "8873", "donor": "서울우유 몰리에르 파팩트 펠뱃-이티", "donorReg": "501579335", "sire": "예스터데이", "sireCode": "551HO05848", "qty": 5, "maxApp": 5, "milk": 1377, "fat": 117, "prot": 71, "conf": 3, "ms": 1, "fl": 8, "ds": 2, "rp": -3, "lpi": 3739},
+        {"seq": 49, "tag": "8873", "donor": "서울우유 몰리에르 파팩트 펠뱃-이티", "donorReg": "501579335", "sire": "캡틴", "sireCode": "551HO04119", "qty": 3, "maxApp": 3, "milk": 1038, "fat": 107, "prot": 65, "conf": 4, "ms": 5, "fl": 7, "ds": -2, "rp": -3, "lpi": 3726},
+        {"seq": 50, "tag": "8887", "donor": "서울우유 파팩트 구찌-이티", "donorReg": "501589289", "sire": "러브스토리", "sireCode": "200HO13403", "qty": 1, "maxApp": 1, "milk": 859, "fat": 69, "prot": 36, "conf": 12, "ms": 6, "fl": 13, "ds": 9, "rp": 6, "lpi": 3635}
+      ],
+      "donors": [
+        {"seq": 1, "tag": "0714", "name": "서울우유 탈론 헨리-이티", "reg": "501550239", "gen": 22, "milk": 856, "fat": 82, "prot": 61, "conf": 2, "ms": 5, "fl": -1, "ds": -4, "rp": 1, "lpi": 3601, "ktpi": "3344", "damMilk": "16,711(2)", "damConf": "VG 88(2)", "mgdMilk": "-", "mgdConf": "EX 90(2)"},
+        {"seq": 2, "tag": "0716", "name": "서울우유 탈론 헤라-이티", "reg": "501550242", "gen": 22, "milk": 274, "fat": 62, "prot": 48, "conf": -1, "ms": 1, "fl": 0, "ds": -2, "rp": -4, "lpi": 3455, "ktpi": "2987", "damMilk": "16,711(2)", "damConf": "VG 88(2)", "mgdMilk": "-", "mgdConf": "EX 90(2)"},
+        {"seq": 3, "tag": "0730", "name": "서울우유 러트러스트 액션맨 험프리", "reg": "501566453", "gen": 23, "milk": 173, "fat": -4, "prot": 5, "conf": 6, "ms": 3, "fl": 2, "ds": 8, "rp": 8, "lpi": 2745, "ktpi": "2533", "damMilk": "-", "damConf": "-", "mgdMilk": "15,154(3)", "mgdConf": "VG 88(2)"},
+        {"seq": 4, "tag": "0862", "name": "서울우유 임프레션 앨런-이티", "reg": "501345999", "gen": 13, "milk": -259, "fat": -16, "prot": -14, "conf": 1, "ms": -4, "fl": -2, "ds": 9, "rp": 7, "lpi": 2422, "ktpi": "2390", "damMilk": "9,817(1)", "damConf": "VG 85(1)", "mgdMilk": "16,802(4)", "mgdConf": "EX 95(5)"},
+        {"seq": 5, "tag": "0872", "name": "서울우유 윈드브룩 단테 앨프래드", "reg": "501358320", "gen": 17, "milk": 760, "fat": 31, "prot": 15, "conf": 2, "ms": 4, "fl": -3, "ds": 2, "rp": -2, "lpi": 3038, "ktpi": "2660", "damMilk": "12,900(2)", "damConf": "GP 83(2)", "mgdMilk": "17,800(4)", "mgdConf": "VG 88(6)"},
+        {"seq": 6, "tag": "3369", "name": "서울우유 몰리에르 파팩트 팔라디우스-이티", "reg": "501579333", "gen": 26, "milk": 956, "fat": 75, "prot": 46, "conf": 7, "ms": 5, "fl": 7, "ds": 5, "rp": 0, "lpi": 3461, "ktpi": "-", "damMilk": "-", "damConf": "-", "mgdMilk": "13,106(1)", "mgdConf": "VG 87(2)"},
+        {"seq": 7, "tag": "3383", "name": "서울우유 러트러스트 해즈잇올 코나-이티", "reg": "501618509", "gen": 23, "milk": 1694, "fat": 33, "prot": 41, "conf": 10, "ms": 6, "fl": 7, "ds": 13, "rp": 5, "lpi": 3269, "ktpi": "2891", "damMilk": "-", "damConf": "-", "mgdMilk": "15,154(3)", "mgdConf": "VG 88(2)"},
+        {"seq": 8, "tag": "3549", "name": "서울우유 러스터-피 페이토 우즈-이티", "reg": "501634080", "gen": 20, "milk": 602, "fat": 68, "prot": 48, "conf": 5, "ms": 3, "fl": 3, "ds": 4, "rp": 4, "lpi": 3476, "ktpi": "2733", "damMilk": "-", "damConf": "-", "mgdMilk": "11,076(1)", "mgdConf": "-"},
+        {"seq": 9, "tag": "4068", "name": "서울우유 러그넛 펀치 퍼니조이-이티", "reg": "501658770", "gen": 25, "milk": 708, "fat": 88, "prot": 71, "conf": 7, "ms": 5, "fl": 3, "ds": 5, "rp": 4, "lpi": 3713, "ktpi": "-", "damMilk": "13,320(2)", "damConf": "VG 88(2)", "mgdMilk": "16,420(3)", "mgdConf": "EX 93(3)"},
+        {"seq": 10, "tag": "4073", "name": "서울우유 조슈퍼 자드 닝닝", "reg": "501658774", "gen": 30, "milk": 1075, "fat": 74, "prot": 47, "conf": 1, "ms": -1, "fl": 3, "ds": 2, "rp": 1, "lpi": 3157, "ktpi": "-", "damMilk": "9,264(1)", "damConf": "-", "mgdMilk": "9,164(1)", "mgdConf": "G 77(2)"},
+        {"seq": 11, "tag": "4685", "name": "서울우유 임프레션 캡틴 신시아-이티", "reg": "501663824", "gen": 14, "milk": 356, "fat": 61, "prot": 29, "conf": 3, "ms": 1, "fl": 2, "ds": 4, "rp": 6, "lpi": 3045, "ktpi": "2684", "damMilk": "-", "damConf": "-", "mgdMilk": "9,817(1)", "mgdConf": "VG 85(1)"},
+        {"seq": 12, "tag": "5444", "name": "서울우유 메릭 락앤롤 에르메스-이티", "reg": "501535614", "gen": 21, "milk": 8, "fat": 59, "prot": 17, "conf": 0, "ms": 0, "fl": 1, "ds": 2, "rp": -6, "lpi": 2936, "ktpi": "2562", "damMilk": "-", "damConf": "-", "mgdMilk": "13,755(2)", "mgdConf": "VG 87(2)"},
+        {"seq": 13, "tag": "5883", "name": "서울우유 핫잡 세컨드라인 지젤", "reg": "501638259", "gen": 21, "milk": -16, "fat": 104, "prot": 47, "conf": -1, "ms": 1, "fl": -1, "ds": 0, "rp": 3, "lpi": 3289, "ktpi": "3048", "damMilk": "12,748(1)", "damConf": "VG 81(1)", "mgdMilk": "16,370(2)", "mgdConf": "GP 82(2)"},
+        {"seq": 14, "tag": "5890", "name": "서울우유 러그넛 펀치 윈터-이티", "reg": "501640194", "gen": 25, "milk": 873, "fat": 101, "prot": 72, "conf": 8, "ms": 6, "fl": 2, "ds": 7, "rp": 5, "lpi": 3673, "ktpi": "3309", "damMilk": "13,320(2)", "damConf": "VG 88(2)", "mgdMilk": "16,420(3)", "mgdConf": "EX 93(3)"},
+        {"seq": 15, "tag": "5900", "name": "서울우유 러그넛 펀치 카리나-이티", "reg": "501640195", "gen": 25, "milk": 621, "fat": 87, "prot": 64, "conf": 6, "ms": 3, "fl": 5, "ds": 4, "rp": 7, "lpi": 3679, "ktpi": "3108", "damMilk": "13,320(2)", "damConf": "VG 88(2)", "mgdMilk": "16,420(3)", "mgdConf": "EX 93(3)"},
+        {"seq": 16, "tag": "7031", "name": "서울우유 덴버 디텍티브 카이사-이티", "reg": "501589295", "gen": 31, "milk": 905, "fat": 18, "prot": 22, "conf": 10, "ms": 7, "fl": 9, "ds": 9, "rp": 1, "lpi": 3299, "ktpi": "2657", "damMilk": "11,034(2)", "damConf": "-", "mgdMilk": "12,227(2)", "mgdConf": "G 79(3)"},
+        {"seq": 17, "tag": "8873", "name": "서울우유 몰리에르 파팩트 펠뱃-이티", "reg": "501579335", "gen": 26, "milk": 526, "fat": 77, "prot": 45, "conf": 9, "ms": 8, "fl": 12, "ds": 2, "rp": -4, "lpi": 3810, "ktpi": "2827", "damMilk": "-", "damConf": "-", "mgdMilk": "13,106(1)", "mgdConf": "VG 87(2)"},
+        {"seq": 18, "tag": "8887", "name": "서울우유 파팩트 구찌-이티", "reg": "501589289", "gen": 23, "milk": 765, "fat": 100, "prot": 50, "conf": 6, "ms": -2, "fl": 11, "ds": 9, "rp": 6, "lpi": 3568, "ktpi": "3282", "damMilk": "-", "damConf": "-", "mgdMilk": "-", "mgdConf": "-"}
+      ],
+      "sires": [
+        {"name": "디텍티브", "code": "799HO00063", "pedigree": "엘리게이터 X 크러쉬불", "milk": 1403, "fat": 15, "prot": 55, "rel": "98/95", "conf": 16, "ms": 10, "fl": 17, "ds": 11, "rp": 4, "lpi": 3481, "evalType": "GEBV"},
+        {"name": "러브스토리", "code": "200HO13403", "pedigree": "아나히타 X 데스티네이션", "milk": 953, "fat": 38, "prot": 22, "rel": "82/80", "conf": 17, "ms": 13, "fl": 15, "ds": 9, "rp": 6, "lpi": 3702, "evalType": "GPA"},
+        {"name": "밀란", "code": "200HO12814", "pedigree": "몬테베르디 X 파펙트", "milk": 418, "fat": 91, "prot": 48, "rel": "85/82", "conf": 9, "ms": 6, "fl": 12, "ds": 1, "rp": 7, "lpi": 3966, "evalType": "GPA"},
+        {"name": "바킵", "code": "7HO17418", "pedigree": "쉽스터 X 게임데이", "milk": 901, "fat": 140, "prot": 68, "rel": "83/80", "conf": 2, "ms": 3, "fl": 2, "ds": 0, "rp": 1, "lpi": 3750, "evalType": "GEBV"},
+        {"name": "브라이트패스", "code": "200HO13100", "pedigree": "알코브 X 람다", "milk": 915, "fat": 80, "prot": 51, "rel": "85/83", "conf": 12, "ms": 6, "fl": 10, "ds": 13, "rp": 10, "lpi": 3635, "evalType": "GPA"},
+        {"name": "알카라스", "code": "200HO13515", "pedigree": "아나히타 X 엘리게이터", "milk": 1536, "fat": 45, "prot": 44, "rel": "83/80", "conf": 15, "ms": 12, "fl": 10, "ds": 10, "rp": 6, "lpi": 3609, "evalType": "GPA"},
+        {"name": "엑스피디아", "code": "1HO17453", "pedigree": "익사이트먼트 X 재피", "milk": 1136, "fat": 133, "prot": 88, "rel": "82/79", "conf": 2, "ms": 0, "fl": 5, "ds": 3, "rp": 2, "lpi": 3733, "evalType": "GEBV"},
+        {"name": "예스터데이", "code": "551HO05848", "pedigree": "도미넌스 X 캡틴", "milk": 2228, "fat": 157, "prot": 97, "rel": "81/78", "conf": -3, "ms": -6, "fl": 4, "ds": 1, "rp": -2, "lpi": 3668, "evalType": "GEBV"},
+        {"name": "존보이", "code": "551HO04125", "pedigree": "클러치 X 다이나모", "milk": 1015, "fat": 103, "prot": 82, "rel": "98/97", "conf": 10, "ms": 7, "fl": 5, "ds": 11, "rp": 4, "lpi": 3830, "evalType": "GPA"},
+        {"name": "캡틴", "code": "551HO04119", "pedigree": "샤를 X 세이버", "milk": 1550, "fat": 136, "prot": 84, "rel": "99/97", "conf": -1, "ms": 1, "fl": 2, "ds": -5, "rp": -2, "lpi": 3641, "evalType": "GPA"},
+        {"name": "쿱스", "code": "200HO13605", "pedigree": "아나히타 X 아이벤디고", "milk": 971, "fat": 79, "prot": 52, "rel": "81/78", "conf": 15, "ms": 14, "fl": 10, "ds": 7, "rp": 4, "lpi": 3966, "evalType": "GPA"},
+        {"name": "패턴", "code": "200HO12321", "pedigree": "알타재즐 X 챌린져", "milk": 1495, "fat": 109, "prot": 77, "rel": "97/92", "conf": 3, "ms": 5, "fl": 3, "ds": -7, "rp": 2, "lpi": 3801, "evalType": "GEBV"},
+        {"name": "포플러", "code": "250HO17387", "pedigree": "쉽스터 X 어헤드", "milk": 771, "fat": 114, "prot": 62, "rel": "84/80", "conf": 1, "ms": 3, "fl": 2, "ds": -2, "rp": -4, "lpi": 3781, "evalType": "GPA"}
+      ]
+    };
+
+    const donorMap = Object.fromEntries(DATA.donors.map(d => [d.tag, d]));
+    const sireMap = Object.fromEntries(DATA.sires.map(s => [s.name, s]));
+
+    const SISTER_GROUPS = {
+      '0714': '헨리·헤라 자매 계통',
+      '0716': '헨리·헤라 자매 계통',
+      '4068': '퍼니조이·윈터·카리나 자매 계통',
+      '5890': '퍼니조이·윈터·카리나 자매 계통',
+      '5900': '퍼니조이·윈터·카리나 자매 계통'
+    };
+
+    // =========================================================================
+    // 2. 상태 관리
+    // =========================================================================
+    const state = {
+      activeTab: 'items',
+      itemFilter: 'all',
+      itemViewMode: 'card', // 'card' | 'table'
+      expandedItems: new Set(),
+      donorSisterFilter: 'all' // 'all' | 'sister1' | 'sister2'
+    };
+
+    // 유틸리티: 부호 포함 숫자 포맷
+    function fmtSigned(val, addComma = false) {
+      if (val === null || val === undefined || val === '-') return '-';
+      const num = Number(val);
+      const formatted = addComma ? Math.abs(num).toLocaleString() : Math.abs(num);
+      if (num > 0) return `+${formatted}`;
+      if (num < 0) return `-${formatted}`;
+      return '0';
+    }
+
+    // 유틸리티: 품목번호 2자리 포맷 (#01)
+    function fmtSeq(seq) {
+      return String(seq).padStart(2, '0');
+    }
+
+    // 유틸리티: 수치 강조 색상
+    function traitTone(val) {
+      const num = Number(val);
+      if (num >= 10) return 'text-emerald-700 font-extrabold';
+      if (num > 0) return 'text-slate-900 font-bold';
+      if (num < 0) return 'text-rose-600 font-bold';
+      return 'text-slate-600 font-bold';
+    }
+
+    // =========================================================================
+    // 3. 메인 탭 전환 및 교차 조회
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['items', 'donors', 'sires', 'guide'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.add('border-amber-400', 'text-amber-300', 'font-extrabold');
+          btn.classList.remove('border-transparent', 'text-slate-300', 'font-semibold');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('border-amber-400', 'text-amber-300', 'font-extrabold');
+          btn.classList.add('border-transparent', 'text-slate-300', 'font-semibold');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToEmbryos(queryText) {
+      switchTab('items');
+      setItemFilter('all');
+      const input = document.getElementById('item-search-input');
+      input.value = queryText;
+      handleItemSearch();
+    }
+
+    // =========================================================================
+    // 4. Tab 1: 수정란 일람표 제어 및 렌더링
+    // =========================================================================
+    function setItemFilter(filterKey) {
+      state.itemFilter = filterKey;
+      document.querySelectorAll('.item-filter-chip').forEach(chip => {
+        const key = chip.getAttribute('data-filter');
+        if (key === filterKey) {
+          if (key === 'limited') {
+            chip.className = 'item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow-xs transition';
+          } else {
+            chip.className = 'item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-brand-navy text-white shadow-xs transition';
+          }
+        } else {
+          if (key === 'limited') {
+            chip.className = 'item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition';
+          } else {
+            chip.className = 'item-filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          }
+        }
+      });
+      renderItems();
+    }
+
+    function setItemViewMode(mode) {
+      state.itemViewMode = mode;
+      const btnCard = document.getElementById('view-mode-card');
+      const btnTable = document.getElementById('view-mode-table');
+      if (mode === 'card') {
+        btnCard.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-navy text-white shadow-xs transition';
+        btnTable.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        btnTable.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-navy text-white shadow-xs transition';
+        btnCard.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+      renderItems();
+    }
+
+    function handleItemSearch() {
+      const input = document.getElementById('item-search-input');
+      const clearBtn = document.getElementById('clear-item-search');
+      if (input.value.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderItems();
+    }
+
+    function clearItemSearch() {
+      const input = document.getElementById('item-search-input');
+      input.value = '';
+      document.getElementById('clear-item-search').classList.add('hidden');
+      renderItems();
+    }
+
+    function resetItemControls() {
+      clearItemSearch();
+      document.getElementById('item-sort-select').value = 'seq';
+      setItemFilter('all');
+    }
+
+    function toggleExpandItem(seq) {
+      if (state.expandedItems.has(seq)) {
+        state.expandedItems.delete(seq);
+      } else {
+        state.expandedItems.add(seq);
+      }
+      renderItems();
+    }
+
+    function inspectFromTable(seq) {
+      state.expandedItems.add(seq);
+      setItemViewMode('card');
+      setTimeout(() => {
+        const el = document.getElementById(`embryo-card-${seq}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    function renderItems() {
+      const query = document.getElementById('item-search-input').value.trim().toLowerCase();
+      const sortBy = document.getElementById('item-sort-select').value;
+      const filter = state.itemFilter;
+
+      // 필터링
+      let filtered = DATA.items.filter(item => {
+        if (filter === 'lpi3700' && item.lpi < 3700) return false;
+        if (filter === 'milk1200' && item.milk < 1200) return false;
+        if (filter === 'type8' && !(item.conf >= 8 && item.ms >= 8)) return false;
+        if (filter === 'comp' && !(item.fat >= 100 || item.prot >= 70)) return false;
+        if (filter === 'limited' && !(item.maxApp < item.qty)) return false;
+
+        if (query) {
+          const seqPad = fmtSeq(item.seq);
+          const target = `${item.seq} ${seqPad} #${item.seq} #${seqPad} ${item.tag} ${item.donor} ${item.donorReg} ${item.sire} ${item.sireCode}`.toLowerCase();
+          return target.includes(query);
+        }
+        return true;
+      });
+
+      // 정렬
+      filtered.sort((a, b) => {
+        if (sortBy === 'seq') return a.seq - b.seq;
+        return b[sortBy] - a[sortBy] || a.seq - b.seq;
+      });
+
+      // 요약 바 업데이트
+      const totalSupply = filtered.reduce((sum, cur) => sum + cur.qty, 0);
+      document.getElementById('item-result-summary').innerHTML =
+        `조회 결과: <strong class="text-brand-navy">${filtered.length}개</strong> 품목 (공급합계 <strong class="text-brand-navy">${totalSupply}개</strong>)`;
+
+      const cardContainer = document.getElementById('items-card-container');
+      const tableContainer = document.getElementById('items-table-container');
+      const emptyState = document.getElementById('items-empty-state');
+
+      if (filtered.length === 0) {
+        cardContainer.classList.add('hidden');
+        tableContainer.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (state.itemViewMode === 'card') {
+        cardContainer.classList.remove('hidden');
+        tableContainer.classList.add('hidden');
+        renderItemsAsCards(filtered, cardContainer);
+      } else {
+        cardContainer.classList.add('hidden');
+        tableContainer.classList.remove('hidden');
+        renderItemsAsTable(filtered);
+      }
+    }
+
+    function renderItemsAsCards(list, container) {
+      container.innerHTML = list.map(item => {
+        const isExpanded = state.expandedItems.has(item.seq);
+        const isLimited = item.maxApp < item.qty;
+        const donor = donorMap[item.tag];
+        const sire = sireMap[item.sire];
+
+        return `
+          <article id="embryo-card-${item.seq}" class="bg-white rounded-2xl shadow-xs border border-slate-200/90 hover:border-brand-navy/30 transition overflow-hidden">
+            <!-- 상단 헤더: 품목번호, 이표번호, 성감별·A2A2 배지 / 우측 공급수량 및 상한 배지 -->
+            <div class="p-4 pb-3 border-b border-slate-100">
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-brand-navy text-white">
+                    품목 #${fmtSeq(item.seq)}
+                  </span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-800 border border-slate-300">
+                    이표 ${item.tag}
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    성감별 · A2A2 100%
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-50 text-brand-navy border border-sky-200">
+                    공급 ${item.qty}개
+                  </span>
+                  ${isLimited ? `
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-950 border border-amber-300">
+                      농가당 최대 ${item.maxApp}개
+                    </span>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- 교배 조합 타이틀 -->
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-baseline gap-x-1.5">
+                  <span class="text-[11px] font-bold text-slate-400">공란우(모)</span>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${item.donor}</h3>
+                  <span class="text-xs text-slate-500 font-medium">(${item.donorReg})</span>
+                </div>
+                <div class="flex flex-wrap items-baseline gap-x-1.5">
+                  <span class="text-[11px] font-bold text-slate-400">종모우(부)</span>
+                  <span class="text-base font-extrabold text-brand-navyLight">× ${item.sire}</span>
+                  <span class="text-xs text-slate-500 font-medium">(${item.sireCode})</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 핵심 KPI 4박스 (LPI 강조, 유량, 유지, 유단백) -->
+            <div class="p-3.5 sm:p-4 bg-slate-50/70 space-y-2.5">
+              <div class="grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
+                <div class="bg-brand-navy text-white rounded-xl p-2 shadow-2xs">
+                  <div class="text-[11px] font-semibold text-amber-300">생애수익 LPI</div>
+                  <div class="text-sm sm:text-base font-extrabold mt-0.5">${item.lpi.toLocaleString()}</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-200">
+                  <div class="text-[11px] font-semibold text-slate-500">유량(kg)</div>
+                  <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${fmtSigned(item.milk, true)}</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-200">
+                  <div class="text-[11px] font-semibold text-slate-500">유지(kg)</div>
+                  <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${fmtSigned(item.fat)}</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-slate-200">
+                  <div class="text-[11px] font-semibold text-slate-500">유단백(kg)</div>
+                  <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${fmtSigned(item.prot)}</div>
+                </div>
+              </div>
+
+              <!-- 체형 5개 세부 지표 알약(Pills) -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs">
+                  <span class="text-slate-500 font-medium">체형</span> <span class="${traitTone(item.conf)}">${fmtSigned(item.conf)}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs">
+                  <span class="text-slate-500 font-medium">유방</span> <span class="${traitTone(item.ms)}">${fmtSigned(item.ms)}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs">
+                  <span class="text-slate-500 font-medium">지제</span> <span class="${traitTone(item.fl)}">${fmtSigned(item.fl)}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs">
+                  <span class="text-slate-500 font-medium">강건성</span> <span class="${traitTone(item.ds)}">${fmtSigned(item.ds)}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs">
+                  <span class="text-slate-500 font-medium">엉덩이</span> <span class="${traitTone(item.rp)}">${fmtSigned(item.rp)}</span>
+                </span>
+              </div>
+
+              <!-- 아코디언 상세 영역: 공란우(모) vs 종모우(부) vs 수정란(PA) 9개 형질 비교 + 모·외조모 표현형 성적 -->
+              ${isExpanded && donor && sire ? `
+                <div class="pt-2.5 mt-2 border-t border-slate-200 space-y-3 text-xs">
+                  <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-100 px-3 py-2 font-extrabold text-slate-800 flex items-center justify-between">
+                      <span>부모 유전능력 상세 비교 (9개 형질)</span>
+                      <span class="text-[11px] font-semibold text-slate-500">종모우 평가: ${sire.evalType}</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-center text-xs whitespace-nowrap">
+                        <thead>
+                          <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                            <th class="py-2 px-2.5 text-left font-bold">구분</th>
+                            <th class="py-2 px-1.5 font-bold">LPI</th>
+                            <th class="py-2 px-1.5 font-bold">유량</th>
+                            <th class="py-2 px-1.5 font-bold">유지</th>
+                            <th class="py-2 px-1.5 font-bold">단백</th>
+                            <th class="py-2 px-1.5 font-bold">체형</th>
+                            <th class="py-2 px-1.5 font-bold">유방</th>
+                            <th class="py-2 px-1.5 font-bold">지제</th>
+                            <th class="py-2 px-1.5 font-bold">강건</th>
+                            <th class="py-2 px-1.5 font-bold">엉덩이</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                          <tr>
+                            <td class="py-2 px-2.5 text-left font-bold text-slate-700">공란우 (${donor.tag})</td>
+                            <td class="py-2 px-1.5 font-bold">${donor.lpi.toLocaleString()}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(donor.milk, true)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(donor.fat)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(donor.prot)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(donor.conf)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(donor.ms)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(donor.fl)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(donor.ds)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(donor.rp)}</td>
+                          </tr>
+                          <tr>
+                            <td class="py-2 px-2.5 text-left font-bold text-brand-navyLight">종모우 (${sire.name})</td>
+                            <td class="py-2 px-1.5 font-bold">${sire.lpi.toLocaleString()}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(sire.milk, true)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(sire.fat)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(sire.prot)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(sire.conf)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(sire.ms)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(sire.fl)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(sire.ds)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(sire.rp)}</td>
+                          </tr>
+                          <tr class="bg-amber-50/80 font-extrabold text-brand-navy">
+                            <td class="py-2 px-2.5 text-left">수정란 (부모평균 PA)</td>
+                            <td class="py-2 px-1.5">${item.lpi.toLocaleString()}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(item.milk, true)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(item.fat)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(item.prot)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(item.conf)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(item.ms)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(item.fl)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(item.ds)}</td>
+                            <td class="py-2 px-1.5">${fmtSigned(item.rp)}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- 공란우 혈통 및 모·외조모 표현형 성적 요약 -->
+                  <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-3 space-y-1">
+                    <div class="font-bold text-amber-950">
+                      공란우 혈통 성적 (${donor.gen}세대 · KTPI ${donor.ktpi})
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-slate-700">
+                      <div>• <strong>모(Dam):</strong> 305일 유량 <strong>${donor.damMilk}</strong> · 선형심사 <strong>${donor.damConf}</strong></div>
+                      <div>• <strong>외조모(MGD):</strong> 305일 유량 <strong>${donor.mgdMilk}</strong> · 선형심사 <strong>${donor.mgdConf}</strong></div>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 하단 아코디언 토글 버튼 -->
+            <button onclick="toggleExpandItem(${item.seq})"
+              class="w-full py-3 px-4 bg-white hover:bg-slate-50 active:bg-slate-100 border-t border-slate-100 text-xs sm:text-sm font-bold text-brand-navy flex items-center justify-center gap-1.5 transition">
+              <span>${isExpanded ? '부모 유전능력 상세 비교 접기 ▲' : '부모 유전능력 상세 비교 ▼'}</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderItemsAsTable(list) {
+      const tbody = document.getElementById('items-table-body');
+      tbody.innerHTML = list.map(item => {
+        const isLimited = item.maxApp < item.qty;
+        return `
+          <tr onclick="inspectFromTable(${item.seq})" class="hover:bg-sky-50/70 cursor-pointer transition">
+            <td class="py-2.5 px-2.5 text-center font-extrabold text-brand-navy">#${fmtSeq(item.seq)}</td>
+            <td class="py-2.5 px-2.5 text-center font-bold text-slate-800">${item.tag}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">${item.donor}</td>
+            <td class="py-2.5 px-2.5 font-bold text-brand-navyLight">${item.sire}</td>
+            <td class="py-2.5 px-2.5 text-center font-bold">
+              ${item.qty}개${isLimited ? `<span class="ml-1 text-[11px] text-amber-800 font-extrabold">(최대${item.maxApp})</span>` : ''}
+            </td>
+            <td class="py-2.5 px-2.5 text-center font-extrabold text-brand-navy bg-slate-50">${item.lpi.toLocaleString()}</td>
+            <td class="py-2.5 px-2.5 text-center font-bold">${fmtSigned(item.milk, true)}</td>
+            <td class="py-2.5 px-2.5 text-center font-semibold">${fmtSigned(item.fat)}</td>
+            <td class="py-2.5 px-2.5 text-center font-semibold">${fmtSigned(item.prot)}</td>
+            <td class="py-2.5 px-2 text-center ${traitTone(item.conf)}">${fmtSigned(item.conf)}</td>
+            <td class="py-2.5 px-2 text-center ${traitTone(item.ms)}">${fmtSigned(item.ms)}</td>
+            <td class="py-2.5 px-2 text-center ${traitTone(item.fl)}">${fmtSigned(item.fl)}</td>
+            <td class="py-2.5 px-2 text-center ${traitTone(item.ds)}">${fmtSigned(item.ds)}</td>
+            <td class="py-2.5 px-2 text-center ${traitTone(item.rp)}">${fmtSigned(item.rp)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. Tab 2: 공란우 현황 (18두) 렌더링
+    // =========================================================================
+    function setDonorSisterFilter(group) {
+      state.donorSisterFilter = group;
+      document.querySelectorAll('.donor-sister-btn').forEach(btn => {
+        const key = btn.getAttribute('data-sister');
+        if (key === group) {
+          btn.className = 'donor-sister-btn px-3 py-1.5 rounded-full font-bold bg-brand-navy text-white transition';
+        } else if (key === 'all') {
+          btn.className = 'donor-sister-btn px-3 py-1.5 rounded-full font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        } else {
+          btn.className = 'donor-sister-btn px-3 py-1.5 rounded-full font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition';
+        }
+      });
+      renderDonors();
+    }
+
+    function renderDonors() {
+      const query = document.getElementById('donor-search-input').value.trim().toLowerCase();
+      const sisterGroup = state.donorSisterFilter;
+      const grid = document.getElementById('donors-grid');
+
+      const filtered = DATA.donors.filter(d => {
+        if (sisterGroup === 'sister1' && !['0714', '0716'].includes(d.tag)) return false;
+        if (sisterGroup === 'sister2' && !['4068', '5890', '5900'].includes(d.tag)) return false;
+        if (query) {
+          return `${d.tag} ${d.name} ${d.reg}`.toLowerCase().includes(query);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm font-bold text-slate-500">검색 조건에 일치하는 공란우가 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(d => {
+        const sisterLabel = SISTER_GROUPS[d.tag];
+        const relatedItems = DATA.items.filter(i => i.tag === d.tag);
+        const totalStraws = relatedItems.reduce((s, i) => s + i.qty, 0);
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${sisterLabel ? 'border-amber-300/90' : 'border-slate-200'} p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <!-- 상단 개체 식별 정보 -->
+              <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-brand-navy text-white">이표 ${d.tag}</span>
+                    <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">등록번호 ${d.reg}</span>
+                    <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-brand-navy">${d.gen}세대</span>
+                    ${sisterLabel ? `
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-100 text-amber-950 border border-amber-300">
+                        ★ ${sisterLabel}
+                      </span>
+                    ` : ''}
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${d.name}</h3>
+                </div>
+
+                <div class="text-right shrink-0 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
+                  <div class="text-[11px] font-bold text-slate-500">LPI / KTPI</div>
+                  <div class="text-sm sm:text-base font-extrabold text-brand-navy">
+                    ${d.lpi.toLocaleString()} <span class="text-xs font-bold text-slate-500">/ ${d.ktpi}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 예상생산전달능력 & 예상체형전달능력 -->
+              <div class="space-y-2">
+                <div class="grid grid-cols-3 gap-1.5 text-center bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 text-xs">
+                  <div>
+                    <span class="text-[11px] text-slate-500 block">예상 유량(kg)</span>
+                    <span class="text-sm font-extrabold text-slate-900">${fmtSigned(d.milk, true)}</span>
+                  </div>
+                  <div>
+                    <span class="text-[11px] text-slate-500 block">예상 유지(kg)</span>
+                    <span class="text-sm font-extrabold text-slate-900">${fmtSigned(d.fat)}</span>
+                  </div>
+                  <div>
+                    <span class="text-[11px] text-slate-500 block">예상 유단백(kg)</span>
+                    <span class="text-sm font-extrabold text-slate-900">${fmtSigned(d.prot)}</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="text-slate-500">체형</span> <span class="${traitTone(d.conf)}">${fmtSigned(d.conf)}</span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="text-slate-500">유방</span> <span class="${traitTone(d.ms)}">${fmtSigned(d.ms)}</span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="text-slate-500">지제</span> <span class="${traitTone(d.fl)}">${fmtSigned(d.fl)}</span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="text-slate-500">강건성</span> <span class="${traitTone(d.ds)}">${fmtSigned(d.ds)}</span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                    <span class="text-slate-500">엉덩이</span> <span class="${traitTone(d.rp)}">${fmtSigned(d.rp)}</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- 표현형 성적 (모 / 외조모 305일 유량 & 선형심사) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-amber-50/60 border border-amber-200/80 rounded-xl p-3">
+                <div>
+                  <div class="font-extrabold text-amber-950 mb-0.5">모(Dam) 표현형 성적</div>
+                  <div class="text-slate-700">305일 유량: <strong>${d.damMilk}</strong> · 심사: <strong>${d.damConf}</strong></div>
+                </div>
+                <div>
+                  <div class="font-extrabold text-amber-950 mb-0.5">외조모(MGD) 표현형 성적</div>
+                  <div class="text-slate-700">305일 유량: <strong>${d.mgdMilk}</strong> · 심사: <strong>${d.mgdConf}</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 해당 공란우 수정란 바로보기 버튼 -->
+            <button onclick="jumpToEmbryos('${d.tag}')"
+              class="w-full py-3 px-4 bg-slate-100 hover:bg-brand-navy hover:text-white active:scale-[0.99] text-brand-navy text-xs sm:text-sm font-extrabold rounded-xl transition flex items-center justify-center gap-1.5">
+              <span>이 공란우 수정란 보기 (${relatedItems.length}개 품목 · ${totalStraws}개)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. Tab 3: 종모우 현황 (13두) 렌더링
+    // =========================================================================
+    function renderSires() {
+      const query = document.getElementById('sire-search-input').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sire-sort-select').value;
+      const grid = document.getElementById('sires-grid');
+
+      let filtered = DATA.sires.filter(s => {
+        if (!query) return true;
+        return `${s.name} ${s.code} ${s.pedigree}`.toLowerCase().includes(query);
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'name') return a.name.localeCompare(b.name, 'ko');
+        return b[sortBy] - a[sortBy];
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm font-bold text-slate-500">검색 조건에 일치하는 종모우가 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => {
+        const relatedItems = DATA.items.filter(i => i.sire === s.name);
+        const totalStraws = relatedItems.reduce((sum, i) => sum + i.qty, 0);
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <!-- 상단 종모우 식별 및 LPI -->
+              <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-brand-navy text-white">${s.code}</span>
+                    <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${s.evalType === 'GEBV' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-sky-50 text-brand-navy border border-sky-200'}">
+                      ${s.evalType}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+                      신뢰도(생산/체형) ${s.rel}%
+                    </span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${s.name}</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">혈통(부 × 외조부): <strong class="text-slate-800">${s.pedigree}</strong></p>
+                </div>
+
+                <div class="text-right shrink-0 bg-brand-navy text-white px-3 py-1.5 rounded-xl">
+                  <div class="text-[11px] font-semibold text-amber-300">${s.evalType} LPI</div>
+                  <div class="text-base sm:text-lg font-extrabold">${s.lpi.toLocaleString()}</div>
+                </div>
+              </div>
+
+              <!-- 예상생산전달능력 -->
+              <div class="grid grid-cols-3 gap-1.5 text-center bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 text-xs">
+                <div>
+                  <span class="text-[11px] text-slate-500 block">유량(kg)</span>
+                  <span class="text-sm font-extrabold text-slate-900">${fmtSigned(s.milk, true)}</span>
+                </div>
+                <div>
+                  <span class="text-[11px] text-slate-500 block">유지(kg)</span>
+                  <span class="text-sm font-extrabold text-slate-900">${fmtSigned(s.fat)}</span>
+                </div>
+                <div>
+                  <span class="text-[11px] text-slate-500 block">유단백(kg)</span>
+                  <span class="text-sm font-extrabold text-slate-900">${fmtSigned(s.prot)}</span>
+                </div>
+              </div>
+
+              <!-- 예상체형전달능력 -->
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                  <span class="text-slate-500">체형</span> <span class="${traitTone(s.conf)}">${fmtSigned(s.conf)}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                  <span class="text-slate-500">유방</span> <span class="${traitTone(s.ms)}">${fmtSigned(s.ms)}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                  <span class="text-slate-500">지제</span> <span class="${traitTone(s.fl)}">${fmtSigned(s.fl)}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                  <span class="text-slate-500">강건성</span> <span class="${traitTone(s.ds)}">${fmtSigned(s.ds)}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200">
+                  <span class="text-slate-500">엉덩이</span> <span class="${traitTone(s.rp)}">${fmtSigned(s.rp)}</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- 해당 종모우 수정란 바로보기 버튼 -->
+            <button onclick="jumpToEmbryos('${s.name}')"
+              class="w-full py-3 px-4 bg-slate-100 hover:bg-brand-navy hover:text-white active:scale-[0.99] text-brand-navy text-xs sm:text-sm font-extrabold rounded-xl transition flex items-center justify-center gap-1.5">
+              <span>이 종모우 수정란 보기 (${relatedItems.length}개 품목 · ${totalStraws}개)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. 초기 렌더링 실행
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderItems();
+      renderDonors();
+      renderSires();
+    });
+  </script>
+</body>
+</html>
