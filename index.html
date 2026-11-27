@@ -78,7 +78,7 @@
     }
   </style>
 </head>
-<body class="bg-seoul-greenTint text-slate-900 antialiased pb-14">
+<body class="bg-seoul-greenTint text-slate-900 antialiased pb-28">
 
   <!-- ===================================================================== -->
   <!-- 서울우유 브랜드 아이덴티티 헤더 (레드 포인트 라인 + 딥 그린 그라데이션) -->
@@ -142,7 +142,7 @@
         </button>
         <button id="tab-btn-guide" onclick="switchTab('guide')"
           class="tab-btn py-2.5 px-1 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-emerald-100/80 hover:text-white transition whitespace-nowrap">
-          공고·신청안내
+          안내·신청서작성
         </button>
       </div>
     </nav>
@@ -274,6 +274,7 @@
                 <th class="sticky left-0 z-20 bg-seoul-green py-3 px-2.5 font-extrabold">품목</th>
                 <th class="sticky left-[3.1rem] sm:left-[3.5rem] z-20 bg-seoul-green py-3 px-3 text-left font-extrabold sticky-col-shadow">개체 조합 (이표 · 공란우 × 종모우)</th>
                 <th class="py-3 px-2.5 font-bold">공급(상한)</th>
+                <th class="py-3 px-2.5 font-extrabold bg-seoul-red text-white">신청수량</th>
                 <th class="py-3 px-2.5 font-extrabold bg-seoul-greenDark text-emerald-100">LPI</th>
                 <th class="py-3 px-2.5 font-bold">유량</th>
                 <th class="py-3 px-2.5 font-bold">유지</th>
@@ -361,6 +362,21 @@
     <!-- TAB 4: 공고 및 신청안내                                             -->
     <!-- =================================================================== -->
     <section id="view-guide" class="hidden space-y-4">
+      <!-- 0. 온라인 수정란 신청서 작성 및 제출 -->
+      <div id="inline-application-box" class="bg-white rounded-2xl shadow-sm border-2 border-seoul-green p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-6 bg-seoul-red rounded-full"></span>
+            <h2 class="text-base sm:text-lg font-black text-seoul-greenDark">온라인 수정란 신청서 작성 · 바로 제출</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-seoul-greenSoft text-seoul-greenDark text-xs font-extrabold">
+            단가: 개당 300,000원 (VAT 포함)
+          </span>
+        </div>
+
+        <div id="guide-cart-container"></div>
+      </div>
+
       <!-- 1. 공급 개요 -->
       <div class="bg-white rounded-2xl shadow-2xs border border-emerald-200/80 p-4 sm:p-6 space-y-3.5">
         <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
@@ -523,6 +539,154 @@
 
   </main>
 
+
+  <!-- ===================================================================== -->
+  <!-- 하단 고정 신청 장바구니 바 (Floating Cart Bar)                          -->
+  <!-- ===================================================================== -->
+  <div id="floating-cart-bar" class="fixed bottom-0 inset-x-0 z-40 bg-seoul-greenDeep/95 backdrop-blur-md text-white border-t-2 border-seoul-red shadow-2xl transition-transform duration-200">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-black num-tabular">
+          <span class="px-2 py-0.5 rounded bg-seoul-red text-white text-[11px]">신청 바구니</span>
+          <span>신청 <strong id="bar-item-count" class="text-emerald-200">0</strong>품목 · 총 <strong id="bar-total-qty" class="text-amber-300">0</strong>개</span>
+        </div>
+        <div class="text-[11px] sm:text-xs text-emerald-100/85 mt-0.5">
+          품목별 신청상한 내 전 품목 신청 가능 · 추첨 확정 최대 10개 (단가 개당 30만원, VAT 포함)
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="clearCart()" id="bar-clear-btn" class="hidden px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-emerald-100 transition">
+          초기화
+        </button>
+        <button type="button" onclick="openApplicationModal()"
+          class="px-4 sm:px-5 py-2.5 rounded-xl bg-seoul-red hover:bg-seoul-redDark text-white text-xs sm:text-sm font-black shadow-md transition flex items-center gap-1.5">
+          <span>신청서 작성·제출</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 온라인 신청서 모달 (Modal)                                             -->
+  <!-- ===================================================================== -->
+  <div id="application-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-emerald-200 flex flex-col overflow-hidden">
+      <!-- 모달 헤더 -->
+      <div class="bg-seoul-green text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[11px] font-bold text-emerald-100 block">서울우유협동조합 생명공학연구소</span>
+          <h3 class="text-base sm:text-lg font-black">2026년 홀스타인 체내수정란(동결란) 온라인 신청서</h3>
+        </div>
+        <button type="button" onclick="closeApplicationModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-black text-lg" aria-label="닫기">×</button>
+      </div>
+
+      <!-- 모달 바디 (스크롤 가능) -->
+      <div id="modal-form-body" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-sm">
+        <!-- 선택한 품목 요약 -->
+        <div class="bg-seoul-greenTint border border-emerald-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-black text-seoul-greenDark">1. 선택한 수정란 품목 및 수량</span>
+            <span id="modal-cart-summary" class="text-xs font-extrabold text-seoul-red num-tabular"></span>
+          </div>
+          <div id="modal-cart-list" class="divide-y divide-emerald-200/60 bg-white rounded-xl border border-emerald-200/80 max-h-48 overflow-y-auto px-3"></div>
+          <div class="text-xs pt-1 text-slate-600">
+            * 품목별 농가당 신청가능수량 범위 내에서 전 품목 신청 가능하며, 추첨 배정 시 목장당 최대 공급 한도는 10개입니다. (공급단가: 개당 300,000원, VAT 포함)
+          </div>
+        </div>
+
+        <!-- 조합원 목장 정보 입력 -->
+        <form id="embryo-apply-form" onsubmit="submitApplication(event)" class="space-y-3">
+          <div class="text-xs sm:text-sm font-black text-seoul-greenDark">2. 신청 조합원 목장 정보</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">목장명 <span class="text-seoul-red">*</span></label>
+              <input type="text" id="app-farm-name" required placeholder="예: 서울목장"
+                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-seoul-green focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">조합원 성명 <span class="text-seoul-red">*</span></label>
+              <input type="text" id="app-owner-name" required placeholder="예: 홍길동"
+                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-seoul-green focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">조합원번호</label>
+              <input type="text" id="app-member-id" placeholder="예: 12345"
+                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-seoul-green focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">휴대폰 연락처 <span class="text-seoul-red">*</span></label>
+              <input type="tel" id="app-phone" required placeholder="예: 010-1234-5678"
+                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-seoul-green focus:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">관할 낙농기술센터 <span class="text-seoul-red">*</span></label>
+            <select id="app-center" required
+              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-seoul-green focus:bg-white">
+              <option value="">센터 선택</option>
+              <option value="동부">동부</option>
+              <option value="동북부">동북부</option>
+              <option value="북부">북부</option>
+              <option value="서부">서부</option>
+              <option value="경인">경인</option>
+              <option value="남부">남부</option>
+              <option value="동남부">동남부</option>
+              <option value="안산">안산</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">비고 / 전달사항 (선택)</label>
+            <input type="text" id="app-memo" placeholder="특이사항이나 희망 전달사항이 있으면 입력해 주세요"
+              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-seoul-green focus:bg-white" />
+          </div>
+
+          <!-- 동의 체크박스 -->
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-seoul-redSoft/70 border border-rose-200 cursor-pointer text-xs text-slate-800 leading-relaxed">
+            <input type="checkbox" id="app-agree" required class="mt-0.5 w-4 h-4 accent-seoul-green shrink-0" />
+            <span>
+              공급 단가(<strong>개당 300,000원, VAT 포함</strong>), 목장당 최대 공급 한도(10개), 초과 신청 시 추첨 배정 및 <strong>당첨 수량별 차기 2순위 적용 기준(5개 이상 2년 / 5개 미만 1년)</strong>을 확인하였으며 위와 같이 신청합니다.
+            </span>
+          </label>
+
+          <!-- 제출 버튼 영역 -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-2">
+            <button type="submit" id="submit-app-btn"
+              class="flex-1 py-3 px-5 rounded-xl bg-seoul-red hover:bg-seoul-redDark text-white font-black text-sm sm:text-base shadow-md transition">
+              온라인 신청서 최종 제출하기
+            </button>
+            <button type="button" onclick="copyApplicationText()"
+              class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs sm:text-sm transition">
+              신청내용 텍스트 복사
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 제출 완료 화면 (초기 숨김) -->
+      <div id="modal-success-body" class="hidden p-6 text-center space-y-4 overflow-y-auto">
+        <div class="w-14 h-14 rounded-full bg-seoul-greenSoft text-seoul-green mx-auto flex items-center justify-center text-3xl font-black">✓</div>
+        <div class="space-y-1">
+          <h4 class="text-lg sm:text-xl font-black text-slate-950">수정란 신청 접수가 완료되었습니다!</h4>
+          <p id="success-desc" class="text-xs sm:text-sm text-slate-600"></p>
+        </div>
+        <div id="success-receipt" class="text-left bg-seoul-greenTint border border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 num-tabular"></div>
+        <div class="flex flex-col sm:flex-row gap-2 justify-center pt-2">
+          <button type="button" onclick="copyApplicationText()" class="px-4 py-2.5 rounded-xl bg-seoul-green text-white font-extrabold text-xs sm:text-sm hover:bg-seoul-greenDark transition">
+            접수 내역 복사하기
+          </button>
+          <button type="button" onclick="closeApplicationModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-xs sm:text-sm hover:bg-slate-200 transition">
+            확인 및 닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 푸터 -->
   <footer class="max-w-6xl mx-auto px-4 mt-8 pt-5 border-t border-emerald-200/80 text-center text-xs text-slate-600 space-y-1">
     <p class="font-extrabold text-seoul-greenDark">서울우유협동조합 생명공학연구소</p>
@@ -541,13 +705,23 @@
     // =========================================================================
     // 2. 앱 상태 관리
     // =========================================================================
+    // =========================================================================
+    // [설정] 구글 스프레드시트 Apps Script 웹 앱 URL을 아래 따옴표 안에 붙여넣으세요
+    // =========================================================================
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz2VNjtR9kFQxuPHxR2LzdKEhkuuz4sS9rkO9eh6iew6zGb9s8diK2bY4ym6BUrOk1KaQ/exec";
+    const UNIT_PRICE = 300000; // VAT 포함 개당 300,000원
+    const MAX_SUPPLY_LIMIT = 10; // 추첨 후 목장당 최대 공급 한도 10개 (신청 자체는 제한 없음)
+
+    const itemMap = Object.fromEntries(DATA.items.map(i => [i.seq, i]));
+
     const state = {
       activeTab: 'items',
       itemFilter: 'all',
       selectedSire: null, // 종모우명 정확 일치 필터
       itemViewMode: 'card', // 'card' | 'group' | 'table'
       expandedItems: new Set(),
-      collapsedGroups: new Set()
+      collapsedGroups: new Set(),
+      cart: {} // { [seq]: qty }
     };
 
 
@@ -833,25 +1007,37 @@
                 </div>
               </div>
 
-              <!-- 오른쪽: 4개 지표 박스 (LPI, 유량, 유지/단백, 유방/체형) 가로·세로 100% 동일 고정 -->
-              <div class="metric-grid-4 shrink-0 text-center num-tabular">
-                <div class="h-14 sm:h-[60px] rounded-xl bg-seoul-green text-white flex flex-col items-center justify-center px-1 shadow-2xs">
-                  <span class="text-[11px] font-bold text-emerald-100 leading-none">LPI</span>
-                  <span class="text-sm sm:text-base font-black leading-tight mt-1">${item.lpi.toLocaleString()}</span>
+              <!-- 오른쪽: 4개 지표 박스 + 신청수량 선택기 -->
+              <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-stretch sm:items-center md:items-end lg:items-center gap-2 shrink-0">
+                <div class="metric-grid-4 shrink-0 text-center num-tabular">
+                  <div class="h-14 sm:h-[60px] rounded-xl bg-seoul-green text-white flex flex-col items-center justify-center px-1 shadow-2xs">
+                    <span class="text-[11px] font-bold text-emerald-100 leading-none">LPI</span>
+                    <span class="text-sm sm:text-base font-black leading-tight mt-1">${item.lpi.toLocaleString()}</span>
+                  </div>
+                  <div class="h-14 sm:h-[60px] rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center px-1">
+                    <span class="text-[11px] font-bold text-slate-500 leading-none">유량</span>
+                    <span class="text-sm sm:text-base font-black text-slate-950 leading-tight mt-1">${fmtSigned(item.milk, true)}</span>
+                  </div>
+                  <div class="h-14 sm:h-[60px] rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center px-1">
+                    <span class="text-[11px] font-bold text-slate-500 leading-none">유지/단백</span>
+                    <span class="text-xs sm:text-sm font-black text-slate-950 leading-tight mt-1">${fmtSigned(item.fat)}/${fmtSigned(item.prot)}</span>
+                  </div>
+                  <div class="h-14 sm:h-[60px] rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center px-1">
+                    <span class="text-[11px] font-bold text-slate-500 leading-none">유방/체형</span>
+                    <span class="text-xs sm:text-sm font-black leading-tight mt-1">
+                      <span class="${traitTone(item.ms)}">${fmtSigned(item.ms)}</span><span class="text-slate-300">/</span><span class="${traitTone(item.conf)}">${fmtSigned(item.conf)}</span>
+                    </span>
+                  </div>
                 </div>
-                <div class="h-14 sm:h-[60px] rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center px-1">
-                  <span class="text-[11px] font-bold text-slate-500 leading-none">유량</span>
-                  <span class="text-sm sm:text-base font-black text-slate-950 leading-tight mt-1">${fmtSigned(item.milk, true)}</span>
-                </div>
-                <div class="h-14 sm:h-[60px] rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center px-1">
-                  <span class="text-[11px] font-bold text-slate-500 leading-none">유지/단백</span>
-                  <span class="text-xs sm:text-sm font-black text-slate-950 leading-tight mt-1">${fmtSigned(item.fat)}/${fmtSigned(item.prot)}</span>
-                </div>
-                <div class="h-14 sm:h-[60px] rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center px-1">
-                  <span class="text-[11px] font-bold text-slate-500 leading-none">유방/체형</span>
-                  <span class="text-xs sm:text-sm font-black leading-tight mt-1">
-                    <span class="${traitTone(item.ms)}">${fmtSigned(item.ms)}</span><span class="text-slate-300">/</span><span class="${traitTone(item.conf)}">${fmtSigned(item.conf)}</span>
-                  </span>
+
+                <!-- 신청수량 담기 컨트롤 -->
+                <div onclick="event.stopPropagation()" class="flex items-center justify-between sm:justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border ${ (state.cart[item.seq] || 0) > 0 ? 'bg-seoul-redSoft border-rose-300' : 'bg-seoul-greenTint border-emerald-200' } num-tabular">
+                  <span class="text-[11px] font-extrabold ${ (state.cart[item.seq] || 0) > 0 ? 'text-seoul-red' : 'text-seoul-greenDark' } mr-0.5">신청</span>
+                  <button type="button" onclick="updateCartQty(${item.seq}, -1)" aria-label="신청수량 감소"
+                    class="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-black text-sm flex items-center justify-center transition">−</button>
+                  <span class="w-6 text-center text-sm font-black ${ (state.cart[item.seq] || 0) > 0 ? 'text-seoul-red' : 'text-slate-700' }">${state.cart[item.seq] || 0}</span>
+                  <button type="button" onclick="updateCartQty(${item.seq}, 1)" aria-label="신청수량 증가"
+                    class="w-7 h-7 rounded-lg bg-seoul-green hover:bg-seoul-greenDark text-white font-black text-sm flex items-center justify-center transition">+</button>
                 </div>
               </div>
             </div>
@@ -1011,22 +1197,33 @@
                         </div>
                       </div>
 
-                      <div class="metric-grid-4 text-center text-xs num-tabular">
-                        <div class="h-12 bg-seoul-green text-white rounded-lg flex flex-col items-center justify-center">
-                          <span class="text-[10px] text-emerald-100 font-bold leading-none">LPI</span>
-                          <span class="font-black mt-0.5">${item.lpi.toLocaleString()}</span>
+                      <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-stretch sm:items-center md:items-end lg:items-center gap-2 shrink-0">
+                        <div class="metric-grid-4 text-center text-xs num-tabular">
+                          <div class="h-12 bg-seoul-green text-white rounded-lg flex flex-col items-center justify-center">
+                            <span class="text-[10px] text-emerald-100 font-bold leading-none">LPI</span>
+                            <span class="font-black mt-0.5">${item.lpi.toLocaleString()}</span>
+                          </div>
+                          <div class="h-12 bg-slate-50 border border-slate-200 rounded-lg flex flex-col items-center justify-center">
+                            <span class="text-[10px] text-slate-500 font-bold leading-none">유량</span>
+                            <span class="font-extrabold text-slate-900 mt-0.5">${fmtSigned(item.milk, true)}</span>
+                          </div>
+                          <div class="h-12 bg-slate-50 border border-slate-200 rounded-lg flex flex-col items-center justify-center">
+                            <span class="text-[10px] text-slate-500 font-bold leading-none">유지/단백</span>
+                            <span class="font-extrabold text-slate-900 mt-0.5">${fmtSigned(item.fat)}/${fmtSigned(item.prot)}</span>
+                          </div>
+                          <div class="h-12 bg-slate-50 border border-slate-200 rounded-lg flex flex-col items-center justify-center">
+                            <span class="text-[10px] text-slate-500 font-bold leading-none">유방/체형</span>
+                            <span class="font-extrabold text-slate-900 mt-0.5">${fmtSigned(item.ms)}/${fmtSigned(item.conf)}</span>
+                          </div>
                         </div>
-                        <div class="h-12 bg-slate-50 border border-slate-200 rounded-lg flex flex-col items-center justify-center">
-                          <span class="text-[10px] text-slate-500 font-bold leading-none">유량</span>
-                          <span class="font-extrabold text-slate-900 mt-0.5">${fmtSigned(item.milk, true)}</span>
-                        </div>
-                        <div class="h-12 bg-slate-50 border border-slate-200 rounded-lg flex flex-col items-center justify-center">
-                          <span class="text-[10px] text-slate-500 font-bold leading-none">유지/단백</span>
-                          <span class="font-extrabold text-slate-900 mt-0.5">${fmtSigned(item.fat)}/${fmtSigned(item.prot)}</span>
-                        </div>
-                        <div class="h-12 bg-slate-50 border border-slate-200 rounded-lg flex flex-col items-center justify-center">
-                          <span class="text-[10px] text-slate-500 font-bold leading-none">유방/체형</span>
-                          <span class="font-extrabold text-slate-900 mt-0.5">${fmtSigned(item.ms)}/${fmtSigned(item.conf)}</span>
+
+                        <div class="flex items-center justify-between sm:justify-center gap-1.5 px-2.5 py-1 rounded-xl border ${ (state.cart[item.seq] || 0) > 0 ? 'bg-seoul-redSoft border-rose-300' : 'bg-seoul-greenTint border-emerald-200' } num-tabular">
+                          <span class="text-[11px] font-extrabold ${ (state.cart[item.seq] || 0) > 0 ? 'text-seoul-red' : 'text-seoul-greenDark' } mr-0.5">신청</span>
+                          <button type="button" onclick="updateCartQty(${item.seq}, -1)"
+                            class="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-black text-sm flex items-center justify-center transition">−</button>
+                          <span class="w-6 text-center text-sm font-black ${ (state.cart[item.seq] || 0) > 0 ? 'text-seoul-red' : 'text-slate-700' }">${state.cart[item.seq] || 0}</span>
+                          <button type="button" onclick="updateCartQty(${item.seq}, 1)"
+                            class="w-7 h-7 rounded-lg bg-seoul-green hover:bg-seoul-greenDark text-white font-black text-sm flex items-center justify-center transition">+</button>
                         </div>
                       </div>
                     </div>
@@ -1058,6 +1255,13 @@
             </td>
             <td class="py-2.5 px-2.5 text-center font-extrabold text-seoul-red">
               ${item.qty}개${isLimited ? `<span class="block text-[11px] text-slate-600 font-bold">(상한 ${item.maxApp})</span>` : ''}
+            </td>
+            <td onclick="event.stopPropagation()" class="py-2 px-2 text-center bg-rose-50/40">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="updateCartQty(${item.seq}, -1)" class="w-6 h-6 rounded bg-white border border-slate-300 font-black text-xs hover:bg-slate-100">−</button>
+                <span class="w-5 text-center font-black text-xs ${ (state.cart[item.seq] || 0) > 0 ? 'text-seoul-red' : 'text-slate-600' }">${state.cart[item.seq] || 0}</span>
+                <button type="button" onclick="updateCartQty(${item.seq}, 1)" class="w-6 h-6 rounded bg-seoul-green text-white font-black text-xs hover:bg-seoul-greenDark">+</button>
+              </div>
             </td>
             <td class="py-2.5 px-2.5 text-center font-black text-seoul-green bg-seoul-greenTint/70">${item.lpi.toLocaleString()}</td>
             <td class="py-2.5 px-2.5 text-center font-extrabold">${fmtSigned(item.milk, true)}</td>
@@ -1240,10 +1444,256 @@
     // =========================================================================
     // 7. 초기 렌더링 실행
     // =========================================================================
+
+    // =========================================================================
+    // 8. 신청 장바구니 & 구글 시트 실시간 제출 로직
+    // =========================================================================
+    function getCartStats() {
+      let itemCount = 0;
+      let totalQty = 0;
+      const entries = [];
+      Object.keys(state.cart).sort((a, b) => Number(a) - Number(b)).forEach(seqStr => {
+        const seq = Number(seqStr);
+        const qty = state.cart[seq] || 0;
+        if (qty > 0 && itemMap[seq]) {
+          itemCount += 1;
+          totalQty += qty;
+          entries.push({ item: itemMap[seq], qty });
+        }
+      });
+      return { itemCount, totalQty, totalPrice: totalQty * UNIT_PRICE, entries };
+    }
+
+    function updateCartQty(seq, delta) {
+      const item = itemMap[seq];
+      if (!item) return;
+      const current = state.cart[seq] || 0;
+
+      if (delta > 0) {
+        if (current >= item.maxApp) {
+          alert(`품목 #${fmtSeq(seq)}의 농가당 신청가능수량은 최대 ${item.maxApp}개입니다.`);
+          return;
+        }
+        state.cart[seq] = current + 1;
+      } else if (delta < 0) {
+        if (current <= 1) {
+          delete state.cart[seq];
+        } else {
+          state.cart[seq] = current - 1;
+        }
+      }
+      renderItems();
+      renderCartUI();
+    }
+
+    function clearCart() {
+      if (getCartStats().totalQty === 0) return;
+      if (!confirm('선택한 신청 품목을 모두 초기화할까요?')) return;
+      state.cart = {};
+      renderItems();
+      renderCartUI();
+    }
+
+    function renderCartUI() {
+      const { itemCount, totalQty, totalPrice, entries } = getCartStats();
+      document.getElementById('bar-item-count').textContent = itemCount;
+      document.getElementById('bar-total-qty').textContent = totalQty;
+      document.getElementById('bar-clear-btn').classList.toggle('hidden', totalQty === 0);
+
+      // Update inline guide cart box
+      const guideBox = document.getElementById('guide-cart-container');
+      if (guideBox) {
+        if (entries.length === 0) {
+          guideBox.innerHTML = `
+            <div class="bg-seoul-greenTint border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-slate-700">
+                아직 선택된 수정란 품목이 없습니다. <strong>[수정란현황]</strong> 탭에서 원하는 품목의 <strong>+</strong> 버튼을 눌러 수량을 담아주세요.
+              </div>
+              <button type="button" onclick="switchTab('items')" class="shrink-0 px-4 py-2 rounded-xl bg-seoul-green text-white text-xs sm:text-sm font-extrabold hover:bg-seoul-greenDark transition">
+                수정란 고르러 가기 →
+              </button>
+            </div>
+          `;
+        } else {
+          guideBox.innerHTML = `
+            <div class="space-y-3">
+              <div class="divide-y divide-slate-200 border border-emerald-200 rounded-xl overflow-hidden">
+                ${entries.map(({ item, qty }) => `
+                  <div class="p-3 bg-white flex items-center justify-between gap-2 text-xs sm:text-sm num-tabular">
+                    <div class="min-w-0">
+                      <span class="px-2 py-0.5 rounded bg-seoul-green text-white font-black text-xs mr-1">#${fmtSeq(item.seq)}</span>
+                      <strong class="text-slate-900">${item.donor} × ${item.sire}</strong>
+                      <span class="text-slate-500 text-xs block sm:inline sm:ml-1">(이표 ${item.tag} · LPI ${item.lpi.toLocaleString()})</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="updateCartQty(${item.seq}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 font-black">−</button>
+                      <span class="w-6 text-center font-black text-seoul-red">${qty}</span>
+                      <button type="button" onclick="updateCartQty(${item.seq}, 1)" class="w-7 h-7 rounded-lg bg-seoul-green text-white font-black">+</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-seoul-greenTint p-3.5 rounded-xl border border-emerald-200 num-tabular">
+                <div class="text-xs sm:text-sm font-bold text-slate-800">
+                  합계: <strong class="text-seoul-green font-black">${itemCount}품목 · 총 ${totalQty}개</strong> <span class="text-xs font-semibold text-slate-500">(추첨 확정 최대 10개)</span>
+                </div>
+                <button type="button" onclick="openApplicationModal()" class="px-5 py-2.5 rounded-xl bg-seoul-red hover:bg-seoul-redDark text-white text-xs sm:text-sm font-black shadow-2xs transition">
+                  신청서 작성 및 제출하기 →
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // Update modal list if open
+      const modalList = document.getElementById('modal-cart-list');
+      if (modalList) {
+        document.getElementById('modal-cart-summary').textContent = `신청 ${itemCount}품목 · 총 ${totalQty}개 (추첨확정 최대 10개)`;
+        if (entries.length === 0) {
+          modalList.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">선택된 품목이 없습니다. 먼저 수정란현황에서 품목을 담아주세요.</div>`;
+        } else {
+          modalList.innerHTML = entries.map(({ item, qty }) => `
+            <div class="py-2.5 flex items-center justify-between gap-2 text-xs num-tabular">
+              <div class="min-w-0">
+                <span class="font-black text-seoul-green">#${fmtSeq(item.seq)}</span>
+                <span class="font-extrabold text-slate-900 ml-1">${item.donor} × ${item.sire}</span>
+                <span class="text-slate-500 ml-1">(${item.tag})</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="updateCartQty(${item.seq}, -1)" class="w-6 h-6 rounded bg-slate-100 border border-slate-300 font-black">−</button>
+                <span class="w-5 text-center font-black text-seoul-red">${qty}개</span>
+                <button type="button" onclick="updateCartQty(${item.seq}, 1)" class="w-6 h-6 rounded bg-seoul-green text-white font-black">+</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function openApplicationModal() {
+      const { totalQty } = getCartStats();
+      if (totalQty === 0) {
+        alert('먼저 [수정란현황]에서 희망하는 품목의 신청수량(+)을 선택해 주세요.');
+        switchTab('items');
+        return;
+      }
+      document.getElementById('modal-form-body').classList.remove('hidden');
+      document.getElementById('modal-success-body').classList.add('hidden');
+      renderCartUI();
+      document.getElementById('application-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeApplicationModal() {
+      document.getElementById('application-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function buildApplicationSummaryText() {
+      const { itemCount, totalQty, totalPrice, entries } = getCartStats();
+      const farmName = document.getElementById('app-farm-name').value.trim() || '(미입력)';
+      const ownerName = document.getElementById('app-owner-name').value.trim() || '(미입력)';
+      const memberId = document.getElementById('app-member-id').value.trim() || '-';
+      const phone = document.getElementById('app-phone').value.trim() || '(미입력)';
+      const center = document.getElementById('app-center').value || '(미선택)';
+      const memo = document.getElementById('app-memo').value.trim() || '-';
+
+      const lines = [
+        '[2026년 홀스타인 체내수정란(동결란) 공급 신청서]',
+        `- 목장명: ${farmName} / 조합원: ${ownerName} (조합원번호: ${memberId})`,
+        `- 연락처: ${phone} / 관할센터: ${center}`,
+        `- 신청내역 (${itemCount}품목, 총 ${totalQty}개):`,
+        ...entries.map(({ item, qty }) => `  · 품목 #${fmtSeq(item.seq)} [${item.tag}] ${item.donor} × ${item.sire} : ${qty}개`),
+        `- 비고: ${memo}`
+      ];
+      return lines.join('\n');
+    }
+
+    function copyApplicationText() {
+      const text = buildApplicationSummaryText();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert('신청 내역 텍스트가 클립보드에 복사되었습니다.\n카카오톡이나 문자메시지에 바로 붙여넣기 하실 수 있습니다.');
+        }).catch(() => {
+          prompt('아래 내용을 복사해 주세요:', text);
+        });
+      } else {
+        prompt('아래 내용을 복사해 주세요:', text);
+      }
+    }
+
+    async function submitApplication(event) {
+      event.preventDefault();
+      const { itemCount, totalQty, totalPrice, entries } = getCartStats();
+      if (totalQty === 0) {
+        alert('신청할 품목을 1개 이상 선택해 주세요.');
+        return;
+      }
+
+      const payload = {
+        submittedAt: new Date().toLocaleString('ko-KR'),
+        farmName: document.getElementById('app-farm-name').value.trim(),
+        ownerName: document.getElementById('app-owner-name').value.trim(),
+        memberId: document.getElementById('app-member-id').value.trim(),
+        phone: document.getElementById('app-phone').value.trim(),
+        center: document.getElementById('app-center').value,
+        memo: document.getElementById('app-memo').value.trim(),
+        itemCount,
+        totalQty,
+        itemsDetail: entries.map(({ item, qty }) => `#${fmtSeq(item.seq)}(${item.tag} ${item.donor}×${item.sire}):${qty}개`).join(', '),
+        itemQtys: Array.from({ length: 50 }, (_, idx) => state.cart[idx + 1] || ""),
+        itemsJson: entries.map(({ item, qty }) => ({
+          seq: item.seq,
+          tag: item.tag,
+          donor: item.donor,
+          sire: item.sire,
+          qty
+        }))
+      };
+
+      const btn = document.getElementById('submit-app-btn');
+      btn.disabled = true;
+      btn.textContent = '접수 전송 중...';
+
+      try {
+        if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) {
+          await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        // Show success receipt
+        document.getElementById('modal-form-body').classList.add('hidden');
+        document.getElementById('modal-success-body').classList.remove('hidden');
+
+        const isConnected = GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith('http');
+        document.getElementById('success-desc').textContent = isConnected
+          ? '생명공학연구소 접수 시스템(구글 시트)에 정상 등록되었습니다.'
+          : '현재 데모(미연동) 상태입니다. 상단 GOOGLE_SHEET_WEBAPP_URL을 연결하면 시트로 자동 전송됩니다.';
+
+        document.getElementById('success-receipt').innerHTML = `
+          <div><strong>목장명 / 조합원:</strong> ${payload.farmName} / ${payload.ownerName}</div>
+          <div><strong>연락처 / 관할센터:</strong> ${payload.phone} / ${payload.center}</div>
+          <div><strong>신청 합계:</strong> ${itemCount}품목 · 총 <strong>${totalQty}개</strong></div>
+          <div class="pt-1 border-t border-emerald-200"><strong>신청 품목 상세:</strong><br/>${entries.map(({ item, qty }) => `• 품목 #${fmtSeq(item.seq)} [${item.tag}] ${item.donor} × ${item.sire} — <strong>${qty}개</strong>`).join('<br/>')}</div>
+        `;
+      } catch (err) {
+        alert('전송 중 일시적인 오류가 발생했습니다. [신청내용 텍스트 복사] 버튼을 눌러 관할 센터로 전달해 주세요.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '온라인 신청서 최종 제출하기';
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       renderItems();
       renderDonors();
       renderSires();
+      renderCartUI();
     });
   </script>
 </body>
